@@ -1,20 +1,22 @@
 # FuNLR
 
-**Fungal NLR discovery, classification and targeted gene-model rescue**
+**Which fungal NLR predictions need a closer look?**
 
-FuNLR discovers candidate fungal NOD-like receptor (NLR) proteins from an annotated genome. Python coordinates profile-HMM searches, domain architecture, evidence tiers, two genome-rescue tracks, annotation tagging and domain plots. It runs locally in one compute job, without requiring scheduler commands or a hosted service in the application.
+FuNLR flags candidate fungal NOD-like receptors (NLRs) and gene models that merit review. It starts with an annotated genome, its predicted proteins and a matching GFF3. Each reported candidate can be traced back to the evidence behind its classification. These classifications are rules for prioritizing review, not proof of biological function.
 
-**Version 0.5.0a2 is an alpha of the portable Python implementation of the original HPC workflow.** It is available as source and Python distributions for inspection, testing and early use. The current pipeline is rule based: evidence tiers are heuristics, and proposed gene-model rescues require review. The validation record distinguishes software tests from biological evidence.
+**0.5.0a4 · Python alpha.** The [eight stages](#pipeline-flow) run locally or inside one compute allocation. External executables are required. The bundled examples check software behavior. Analyzing other genomes requires separately supplied production profiles. The full model bundle, prebuilt images and a public Conda package are not distributed here.
 
-**Start with the bundled demos.** They include the small inputs and profiles needed to test an installation. Analyses of your own genomes require separately supplied production fungal HMMs; a public model bundle, Conda package and container images are not yet available. See the [release notes](docs/RELEASE_NOTES.md), [validation record](docs/VALIDATION.md) and [model setup](docs/DATABASES.md).
+[Install](#install-and-check) · [Run](#run-your-data) · [Batch](#tsv-driven-batch-runs) · [Results](#results-and-review) · [Environments](environments/README.md) · [Tests](tests/README.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-[Install](#install-and-check) · [Run your data](#run-your-data) · [Batch](#tsv-driven-batch-runs) · [Results](#results-and-review) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Roadmap](#planned-functionality)
+**Can I trust a completed run?** A file can change after the run finishes. [This short test](tests/test_report.py#L100-L112) changes one output and removes another. It checks that verification detects both problems and blocks an HTML report. See [what verification covers](docs/REPORTS.md#inspect-an-individual-run-or-a-batch).
+
+**Documentation:** [Installation](docs/INSTALLATION.md) → [Methods](docs/METHODS.md) and [rescue](docs/RESCUE.md) → [Inputs and outputs](docs/INPUTS_AND_OUTPUTS.md) → [Validation](docs/VALIDATION.md) and [roadmap](docs/ROADMAP.md).
 
 ## Why fungal NLRs?
 
-A common fungal NLR architecture combines an N-terminal **output domain**, a central nucleotide-binding domain (**NBD**, usually NACHT or NB-ARC), and a C-terminal sensor region often containing repeats. Fungal NLRs have diverse architectures; some characterized examples participate in vegetative incompatibility, while many functions remain unresolved. See [Bonometti et al. (2025)](https://doi.org/10.1371/journal.pgen.1011739) and [Wojciechowski et al. (2022)](https://doi.org/10.1371/journal.pcbi.1010787).
+A common fungal NLR architecture combines an N-terminal **effector domain**, a central nucleotide-binding domain (**NBD**, usually NACHT or NB-ARC), and a C-terminal sensor region often containing repeats. Fungal NLRs have diverse architectures; some characterized examples participate in vegetative incompatibility, while many functions remain unresolved. See [Bonometti et al. (2025)](https://doi.org/10.1371/journal.pgen.1011739) and [Wojciechowski et al. (2022)](https://doi.org/10.1371/journal.pcbi.1010787).
 
-FuNLR combines sequence, domain and genomic evidence to prioritize candidates and identify models needing review. An NBD match alone does not establish an immune function. An incomplete prediction or absent call does not establish biological gene loss. General documentation uses *output domain*; existing `effector` column names and model filenames remain unchanged for compatibility with existing outputs and the source literature.
+FuNLR combines sequence, domain and genomic evidence to prioritize candidates and identify models needing review. An NBD match alone does not establish an immune function. An incomplete prediction or absent call does not establish biological gene loss.
 
 ## Current functionality
 
@@ -32,7 +34,7 @@ The supported scientific input mode is an **annotated genome**, with matching pr
 
 ## Install and check
 
-Download the source archive for **tag `v0.5.0a2` or the alpha branch** from GitHub. If the default branch still contains the earlier scripts, select the alpha branch before choosing **Code → Download ZIP**. Extract the archive, open a terminal in the directory containing `install.py`, then run:
+On GitHub, select the revision you want to inspect, record its commit ID, then choose **Code → Download ZIP**. Extract the archive, open a terminal in the directory containing `install.py`, then run:
 
 ```bash
 python3 install.py --prefix "$PWD/funlr-env" --demo
@@ -51,7 +53,7 @@ Both bundled demonstrations avoid production database downloads. The default syn
 funlr demo --outdir "$PWD/synthetic-demo"
 ```
 
-The public-sequence example contains real proteins and an intron-bearing locus with constructed contigs and annotations. Both are installation/regression fixtures, not biological benchmarks. Their provenance and terms are in [examples/demo](examples/demo/README.md).
+The public-sequence example contains real proteins and an intron-bearing locus with constructed contigs and annotations. Both are installation/regression fixtures, not biological benchmarks. Their provenance and terms are in the [canonical public fixture](src/funlr/data/public_sequences/README.md).
 
 ## Pipeline flow
 
@@ -152,6 +154,7 @@ funlr run --config settings.yaml --resume
 Resume verifies the same run and recomputes damaged stages and their dependents. Changed software, input identities or configuration requires a new output directory. Configuration remains explicit: YAML plus CLI or TSV values. Environment variables such as `PFAM_DB` and `FUNLR_DRY_RUN` do not override these settings. Memory limits are set by the scheduler; `--ram-gb` records an allocation label. [HPC guidance](docs/HPC.md) covers one-node jobs, shared databases and offline compute nodes. The [container recipes](docs/CONTAINERS.md) use the Linux dependency lock; published Conda packages and Quay images are not yet available.
 
 [Current validation](docs/VALIDATION.md) separates software tests, installation demonstrations and biological evaluation. Agreement with reference outputs does not establish sensitivity or specificity across fungi.
+
 ## Planned functionality
 
 Near-term priorities are a traceable, redistributable fungal-model bundle, broader installation testing, measured resource guidance and clearer output schemas. The [roadmap](docs/ROADMAP.md) tracks these maintenance and usability tasks. Current scientific behavior remains fixed for the alpha; any change to classification or rescue policy requires separate evaluation.
@@ -175,6 +178,6 @@ python -m pytest tests -q
 python scripts/compare_runs.py --help
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and the [GitHub web-upload guide](docs/GITHUB_WEB_UPLOAD.md). Cite this version using [CITATION.cff](CITATION.cff), and cite the external tools and model/database resources used in your analysis. Original FuNLR code is MIT licensed; incorporated components retain their BSD-3-Clause notice. Bundled data retains its own terms: read [LICENSE](LICENSE) and [NOTICE](NOTICE).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and the [release notes](docs/RELEASE_NOTES.md). Cite this version using [CITATION.cff](CITATION.cff), and cite the external tools and model/database resources used in your analysis. Original FuNLR code is MIT licensed; incorporated components retain their BSD-3-Clause notice. Bundled data retains its own terms: read [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 The scientific workflow was developed by Matthew G.E. Meyer and Jason C. Slot. [EGAP](https://github.com/iPsychonaut/EGAP) informed sample-sheet organization. [rewrites.bio](https://rewrites.bio/) informed explicit behavior contracts and regression-based development. Design lessons from other detection tools are attributed in the [roadmap](docs/ROADMAP.md).

@@ -55,7 +55,7 @@ diagnostic commands, place that directory first on `PATH`:
 
 ```sh
 export PATH="$PWD/../exonerate-serial/bin:$PATH"
-funlr doctor --demo
+funlr doctor --self-test
 funlr demo --outdir serial-synthetic-demo
 funlr demo --dataset public-sequences --outdir serial-public-demo
 ```

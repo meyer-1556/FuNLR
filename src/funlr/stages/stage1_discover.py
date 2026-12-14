@@ -14,18 +14,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from funlr.core.context import RunContext
 from funlr.core.errors import StageError
-from funlr.core.tools import ensure_pressed, is_pressed, require_tools
+from funlr.core.tools import require_tools
 from funlr.parsers.hmmer import parse_domtblout
 
-
-def _ensure_pressed(ctx: RunContext, log, hmm_path: str | Path) -> Path:
-    """ensure_pressed, but dry-run safe: log the hmmpress plan and move on."""
-    if ctx.dry_run and not is_pressed(hmm_path):
-        ctx.runner.run([ctx.runner.resolve("hmmpress"), "-f", str(hmm_path)], check=True)
-        return Path(hmm_path)
-    return ensure_pressed(hmm_path, ctx.paths.pressed_dir, ctx.runner, log)
 
 STAGE_NUMBER = 1
 STAGE_NAME = "discover"

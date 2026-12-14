@@ -1,0 +1,140 @@
+name: Tests and installation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install Python build and test dependencies
+        run: |
+          python -m pip install build==1.3.0 setuptools==80.9.0 wheel==0.45.1
+          python -m pip install --no-build-isolation -e '.[dev]'
+      - name: Run parser and pipeline regression tests
+        run: python -m pytest tests -q
+      - name: Build wheel and source distribution
+        if: matrix.python-version == '3.11'
+        run: |
+          python -m build --no-isolation
+          cd dist
+          sha256sum *.whl *.tar.gz > SHA256SUMS
+      - name: Save Python distributions
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: python-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+  native-real-tools:
+    name: ${{ matrix.os }} installer and wheel with real tools
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    needs: python-tests
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: python-distributions
+          path: ${{ runner.temp }}/funlr-distributions
+      - name: Exercise the installer and the platform's explicit lock
+        run: python install.py --prefix "$RUNNER_TEMP/funlr-runtime" --demo
+      - name: Replace the source installation with the built wheel
+        run: |
+          export PATH="$RUNNER_TEMP/funlr-runtime/bin:$PATH"
+          unset PYTHONPATH
+          cd "$RUNNER_TEMP"
+          python -m pip install --no-deps --force-reinstall "$RUNNER_TEMP/funlr-distributions/"*.whl
+          python -c 'import funlr, os; from pathlib import Path; assert not Path(funlr.__file__).resolve().is_relative_to(Path(os.environ["GITHUB_WORKSPACE"]).resolve())'
+          funlr doctor --demo
+          funlr demo --outdir "$RUNNER_TEMP/funlr-wheel-demo"
+          python -c 'import json, os; from pathlib import Path; evidence=json.loads((Path(os.environ["RUNNER_TEMP"])/"funlr-wheel-demo/evidence.json").read_text()); assert evidence["status"] == "passed"; assert evidence["completed_stages"] == 8; assert evidence["resume_reused_stages"] == 8; assert len(evidence["positive_exonerate_rows"]) > 0'
+      - name: Run the installed wheel's public-sequence example
+        run: |
+          export PATH="$RUNNER_TEMP/funlr-runtime/bin:$PATH"
+          unset PYTHONPATH
+          cd "$RUNNER_TEMP"
+          funlr demo --dataset public-sequences --outdir "$RUNNER_TEMP/funlr-wheel-public-demo"
+          python -c 'import json, os; from pathlib import Path; evidence=json.loads((Path(os.environ["RUNNER_TEMP"])/"funlr-wheel-public-demo/evidence.json").read_text()); assert evidence["status"] == "passed"; assert evidence["completed_stages"] == 8; assert evidence["candidate_count"] == 6; assert evidence["strict_candidate_count"] == 3; assert evidence["stage6_refine_count"] == 1; assert evidence["stage6_comprehensive_refine_count"] == 3'
+      - name: Exercise installed-wheel TSV cohorts, resume, status and HTML
+        run: |
+          export PATH="$RUNNER_TEMP/funlr-runtime/bin:$PATH"
+          unset PYTHONPATH
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/tests/real_tools_batch.py" --outdir "$RUNNER_TEMP/funlr-wheel-cohort"
+      - name: Check installed evidence utilities
+        run: |
+          export PATH="$RUNNER_TEMP/funlr-runtime/bin:$PATH"
+          unset PYTHONPATH
+          cd "$RUNNER_TEMP"
+          mkdir -p funlr-evidence-commands
+          funlr input-qc --config "$GITHUB_WORKSPACE/src/funlr/data/public_sequences/config.yaml" --output funlr-evidence-commands/input-qc.json
+          funlr model-inventory --directory "$GITHUB_WORKSPACE/src/funlr/data/public_sequences/db" > funlr-evidence-commands/models.json
+          funlr benchmark --reference "$GITHUB_WORKSPACE/examples/benchmark/reference.json" --predictions "$GITHUB_WORKSPACE/examples/benchmark/called.tsv" --input "$GITHUB_WORKSPACE/examples/benchmark/input.faa" > funlr-evidence-commands/benchmark.json
+      - name: Save real-tool installation evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ matrix.os }}-real-tool-evidence
+          path: |
+            ${{ runner.temp }}/funlr-wheel-demo
+            ${{ runner.temp }}/funlr-wheel-public-demo
+            ${{ runner.temp }}/funlr-wheel-cohort
+            ${{ runner.temp }}/funlr-evidence-commands
+            ${{ runner.temp }}/funlr-runtime-demo
+            ${{ runner.temp }}/funlr-runtime/funlr-installation.json
+          if-no-files-found: warn
+
+  docker:
+    name: Docker image with real-tool demo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the locked Linux amd64 image
+        run: docker build --platform linux/amd64 --tag funlr:ci .
+      - name: Run as the invoking user with a writable output bind
+        run: |
+          mkdir -p "$RUNNER_TEMP/funlr-docker-output"
+          docker image inspect funlr:ci > "$RUNNER_TEMP/funlr-docker-output/image-metadata.json"
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" funlr:ci doctor --demo
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" --mount "type=bind,src=$RUNNER_TEMP/funlr-docker-output,dst=/output" funlr:ci demo --outdir /output/demo
+          python3 -c 'import json, os; from pathlib import Path; evidence=json.loads((Path(os.environ["RUNNER_TEMP"])/"funlr-docker-output/demo/evidence.json").read_text()); assert evidence["status"] == "passed"'
+      - name: Run the image's public-sequence example
+        run: |
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" --mount "type=bind,src=$RUNNER_TEMP/funlr-docker-output,dst=/output" funlr:ci demo --dataset public-sequences --outdir /output/public-demo
+          python3 -c 'import json, os; from pathlib import Path; evidence=json.loads((Path(os.environ["RUNNER_TEMP"])/"funlr-docker-output/public-demo/evidence.json").read_text()); assert evidence["status"] == "passed"; assert evidence["completed_stages"] == 8; assert evidence["candidate_count"] == 6; assert evidence["strict_candidate_count"] == 3; assert evidence["stage6_refine_count"] == 1; assert evidence["stage6_comprehensive_refine_count"] == 3'
+      - name: Save Docker installation evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: docker-real-tool-evidence
+          path: ${{ runner.temp }}/funlr-docker-output
+          if-no-files-found: warn
+
+  # No job pushes images, publishes packages, creates tags, or needs registry secrets.

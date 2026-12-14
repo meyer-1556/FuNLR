@@ -1,0 +1,63 @@
+name: Apptainer installation check
+
+on:
+  push:
+    paths:
+      - Apptainer.def
+      - environments/**
+      - src/**
+      - pyproject.toml
+      - LICENSE
+      - NOTICE
+      - .github/workflows/apptainer.yml
+  pull_request:
+    paths:
+      - Apptainer.def
+      - environments/**
+      - src/**
+      - pyproject.toml
+      - LICENSE
+      - NOTICE
+      - .github/workflows/apptainer.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned official Apptainer package
+        run: |
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/apptainer.deb" https://github.com/apptainer/apptainer/releases/download/v1.5.3/apptainer_1.5.3_amd64.deb
+          printf '%s  %s\n' 82b0bdddf459087d202383360b8318d526ad6826c748a2f669913cc6aef9ee40 "$RUNNER_TEMP/apptainer.deb" | sha256sum --check
+          sudo apt-get update
+          sudo apt-get install --yes "$RUNNER_TEMP/apptainer.deb"
+          apptainer version
+      - name: Build SIF from the locked definition
+        run: |
+          mkdir -p "$RUNNER_TEMP/funlr-apptainer-output"
+          sudo apptainer build "$RUNNER_TEMP/funlr.sif" Apptainer.def
+      - name: Check the SIF and run the real-tool demo
+        run: |
+          apptainer inspect --json "$RUNNER_TEMP/funlr.sif" > "$RUNNER_TEMP/funlr-apptainer-output/image-metadata.json"
+          sha256sum "$RUNNER_TEMP/funlr.sif" > "$RUNNER_TEMP/funlr-apptainer-output/image-sha256.txt"
+          apptainer exec --cleanenv "$RUNNER_TEMP/funlr.sif" funlr doctor --demo
+          apptainer run --cleanenv --bind "$RUNNER_TEMP/funlr-apptainer-output:/output" "$RUNNER_TEMP/funlr.sif" demo --outdir /output/demo
+          python3 -c 'import json, os; from pathlib import Path; evidence=json.loads((Path(os.environ["RUNNER_TEMP"])/"funlr-apptainer-output/demo/evidence.json").read_text()); assert evidence["status"] == "passed"'
+      - name: Run the SIF's public-sequence example
+        run: |
+          apptainer run --cleanenv --bind "$RUNNER_TEMP/funlr-apptainer-output:/output" "$RUNNER_TEMP/funlr.sif" demo --dataset public-sequences --outdir /output/public-demo
+          python3 -c 'import json, os; from pathlib import Path; evidence=json.loads((Path(os.environ["RUNNER_TEMP"])/"funlr-apptainer-output/public-demo/evidence.json").read_text()); assert evidence["status"] == "passed"; assert evidence["completed_stages"] == 8; assert evidence["candidate_count"] == 6; assert evidence["strict_candidate_count"] == 3; assert evidence["stage6_refine_count"] == 1; assert evidence["stage6_comprehensive_refine_count"] == 3'
+      - name: Save Apptainer installation evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: apptainer-real-tool-evidence
+          path: ${{ runner.temp }}/funlr-apptainer-output
+          if-no-files-found: warn
+
+  # The SIF stays on the temporary runner; this workflow does not publish an image.

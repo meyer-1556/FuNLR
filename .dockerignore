@@ -1,0 +1,17 @@
+# Send only the application and locked runtime needed by Dockerfile.
+**
+!Dockerfile
+!.dockerignore
+!pyproject.toml
+!README.md
+!LICENSE
+!NOTICE
+!environments/
+!environments/conda-linux-64.lock
+!src/
+!src/**
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.egg-info/
+**/.env

@@ -143,7 +143,7 @@ reference evaluation is described in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Troubleshooting
 
-- **Missing tool or library:** run `funlr doctor --demo` in the same environment and compute allocation. Default production runs use samtools, hmmpress, hmmfetch, hmmscan, SeqKit, miniprot, Exonerate, gffread, and Matplotlib for headless Python plots. Rscript and its packages are needed only for the optional `reporting.plot_backend: r` setting. The installation demo also needs hmmbuild.
+- **Missing tool or library:** run `funlr doctor --self-test` in the same environment and compute allocation. Default production runs use samtools, hmmpress, hmmfetch, hmmscan, SeqKit, miniprot, Exonerate, gffread, and Matplotlib for headless Python plots. Rscript and its packages are needed only for the optional `reporting.plot_backend: r` setting. The installation demo also needs hmmbuild.
 - **ID mismatch or empty protein export:** inspect Stage 0 mapping tables, FASTA first-token IDs, transcript/CDS parents, and whether the GFF contains valid CDS features for gffread. The annotation TSV's `GeneID` values must match genes, not independently renamed proteins.
 - **Missing ASM database:** provide `--asm-hmms` or explicitly disable `asm.asm_enable`. The portable default does not silently discard this enabled channel.
 - **Changed resume signature:** start a new output directory after changing inputs, paths, code, configuration, runtime, or tools. `--resume` verifies an identical run and recomputes damaged stages plus their dependents.

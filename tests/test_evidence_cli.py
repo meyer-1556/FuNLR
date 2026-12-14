@@ -53,7 +53,7 @@ def test_reference_comparison_command():
 
 
 def test_model_inventory_does_not_require_external_tools():
-    result = invoke('model-inventory', '--directory', REPO / 'examples/demo/db')
+    result = invoke('model-inventory', '--directory', REPO / 'src/funlr/data/public_sequences/db')
     assert result.returncode == 0, result.stderr
     report = json.loads(result.stdout)
     assert report['schema_version'] == 1

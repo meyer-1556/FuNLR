@@ -16,7 +16,6 @@ from funlr.core.errors import StageError
 from funlr.core.tools import require_tools
 from funlr.parsers.eggnog import parse_eggnog_light
 from funlr.parsers.fasta import fasta_iter, write_fasta
-from funlr.parsers.gff import read_transcript_coords
 from funlr.stages._inputs import reconcile_coordinates, build_updated_master_table
 
 STAGE_NUMBER = 0

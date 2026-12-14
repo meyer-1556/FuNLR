@@ -17,10 +17,10 @@ To install the resulting local channel, use its absolute path as the first chann
 ```bash
 conda create --name funlr-local --override-channels \
   --channel file:///absolute/path/outside-the-checkout/funlr-conda \
-  --channel conda-forge --channel bioconda funlr=0.5.0a1
-conda run --name funlr-local funlr doctor --demo
+  --channel conda-forge --channel bioconda funlr=0.5.0a4
+conda run --name funlr-local funlr doctor --self-test
 ```
 
-The recipe pins direct application dependencies. Conda resolves their transitive dependencies at package installation; use the checked explicit environment locks and `install.py` when the exact tested environment is required. Local package building and installation must be verified before channel submission. See [container and CI checks](../../docs/CONTAINERS.md).
+The recipe pins direct application dependencies. Conda resolves their transitive dependencies at package installation; use the checked explicit environment locks and `install.py` to reproduce the specified dependency builds. Local package building and installation must be verified before channel submission. See [container and CI checks](../../docs/CONTAINERS.md).
 
-This local recipe currently targets Linux. The separately solved Apple Silicon environment lock uses samtools 1.24 instead of 1.21 to resolve its R dependency set; this recipe has not been adapted or tested for that platform. The optional serial Exonerate workaround is also separate from this recipe.
+This local recipe currently targets Linux. The Apple Silicon lock specifies samtools 1.24. The [October validation](../../docs/validation/MAINTENANCE_RELEASE_CHECKS.json) used an existing native installation with samtools 1.21. This recipe has not been tested on Apple Silicon. The optional serial Exonerate workaround is also separate from this recipe.

@@ -323,12 +323,6 @@ def bed_lines_exonerate(out: pd.DataFrame) -> list[str]:
     ]
 
 
-def write_bed_pair(lines: list[str], stage_path: Path, final_path: Path) -> None:
-    text = "".join(lines)
-    stage_path.write_text(text)
-    final_path.write_text(text)
-
-
 # ---------------------------------------------------------------------------
 # Stage entry point
 # ---------------------------------------------------------------------------

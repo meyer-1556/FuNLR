@@ -1,0 +1,725 @@
+{
+  "checked_on": "2026-10-03",
+  "evidence_utilities": {
+    "input_qc": "PASSED",
+    "mini_library_model_inventory": "PASSED",
+    "synthetic_benchmark_metrics": {
+      "positive_recovery": 0.5,
+      "precision": null,
+      "specificity": null
+    }
+  },
+  "external_toolchain_scope": "Existing native executables on PATH, including documented serial-build Exonerate workaround; not a clean dependency-lock installation.",
+  "external_tools": {
+    "exonerate": {
+      "sha256": "64aaf0a37971f176f16379fc1a128b9624f3c626df8d835e370280d4668bf24a",
+      "version_lines": [
+        "exonerate from exonerate version 2.4.0",
+        "Using glib version 2.88.3"
+      ]
+    },
+    "gffread": {
+      "sha256": "5c715a7819eea1ef685014e8a041870dc977880620d558a102746d74c6775787",
+      "version_lines": [
+        "0.12.7"
+      ]
+    },
+    "hmmbuild": {
+      "sha256": "5db6c77cabe05148323d3d5bb11dc40092db689665de45298ad0432b6425e443",
+      "version_lines": [
+        "# hmmbuild :: profile HMM construction from multiple sequence alignments",
+        "# HMMER 3.4 (Aug 2023); http://hmmer.org/"
+      ]
+    },
+    "hmmfetch": {
+      "sha256": "6b818ef14bf2f2df0edeb6dec21bd0a13175631515c1fc17b1df3bf4978cd40f",
+      "version_lines": [
+        "# hmmfetch :: retrieve profile HMM(s) from a file",
+        "# Easel 0.49 (Aug 2023)"
+      ]
+    },
+    "hmmpress": {
+      "sha256": "fae530291c3b45c0aefaed77f0ae117dca276d961d2d4cf418b765030a05141d",
+      "version_lines": [
+        "# hmmpress :: prepare an HMM database for faster hmmscan searches",
+        "# HMMER 3.4 (Aug 2023); http://hmmer.org/"
+      ]
+    },
+    "hmmscan": {
+      "sha256": "f314a324ca2765ff2b10cbe85f584d304670778f49275093fca0a842eaf2adae",
+      "version_lines": [
+        "# hmmscan :: search sequence(s) against a profile database",
+        "# HMMER 3.4 (Aug 2023); http://hmmer.org/"
+      ]
+    },
+    "miniprot": {
+      "sha256": "d3486e710325ea0589bf0bfbb1c06d5a6796e051018b1f48330907c7e366dff7",
+      "version_lines": [
+        "0.18-r281"
+      ]
+    },
+    "samtools": {
+      "sha256": "444ce4ab72e2b305742c7165633c11083be411ec2b0a64b8992733a05f7df313",
+      "version_lines": [
+        "samtools 1.21",
+        "Using htslib 1.21"
+      ]
+    },
+    "seqkit": {
+      "sha256": "8b3a229fcad8a3bdcc25c38680b2058b859d293121554f106ae41fc38f2c0711",
+      "version_lines": [
+        "seqkit v2.12.0"
+      ]
+    }
+  },
+  "fixture_identity": {
+    "schema_version": 1,
+    "sha256": {
+      "DATA_LICENSES.md": "7c2b12578688b743ad9a0cafc850961c5626256c84846ca447a5bae1c1c8c72b",
+      "PROVENANCE.json": "3465051e18f3687618b08e8090a758de98fa34bb21116d757fc189d59eb5815c",
+      "README.md": "bb5842a86401e9f6a1323b54e3a80979c87e18f8de5d838006a1cde4bc00c9d2",
+      "annotation.gff3": "2248a99ab61f974cec9057d538397fae34abf210d96bfa536e0ba3d59a3efe7c",
+      "config.yaml": "5d2629136df723c3e3a3eaee933f4ca967afdf63507fe50c2e9f481fae55af8f",
+      "db/nbd.hmm": "f697ef5443ef9d0e0aca1d5f81817ec1b367d7aa8c3b393ae02f4b744ed2236f",
+      "db/pfam_mini.hmm": "01980d6ab2625f67c9229303ae43268d22eb13d36bb3ad2214273057c5ee848e",
+      "emapper.annotations": "c6ddb03610c12f6228d92b2acba8e6f5fa2c92b2e4480afcfde677181409b751",
+      "genome.fa": "957af612ef0d37423b91011a6cb8124384b79dc828607089d972d1b7ff6adbda",
+      "proteins.faa": "8805d7a23ece92ef581aa86388980d93de2c55cf4a52e4b1625888e33adee917"
+    },
+    "source": "src/funlr/data/public_sequences"
+  },
+  "installed_cohort": {
+    "cohort_integrity": "VERIFIED",
+    "dry_run_wrote_nothing": true,
+    "funlr_version": "0.5.0a3",
+    "html_reports": 2,
+    "html_review_rows_matched": {
+      "fixture_A": 3,
+      "fixture_B": 3
+    },
+    "purpose": "Two copies of a constructed public fixture; workflow validation, not biological benchmarking.",
+    "resume_preserved_both_stage_states": true,
+    "samples": {
+      "fixture_A": {
+        "candidate_count": 6,
+        "intron_bp": 49,
+        "spliced_locus_copies": 2,
+        "stage6_comprehensive_refine_count": 3,
+        "stage6_refine_count": 1,
+        "strict_candidate_count": 3,
+        "tiers": {
+          "ATG1_Q3ZDQ4": "TIER_4A_REPEAT_ONLY_NO_NBD",
+          "HETE_A7IQW3": "TIER_1A_HIGH_CONFIDENCE",
+          "HETE_AAL37299": "TIER_1A_HIGH_CONFIDENCE",
+          "HETE_Q8X1P4": "TIER_1B_NEEDS_REVIEW",
+          "KELCH_A0A090DCW7": "TIER_4A_REPEAT_ONLY_NO_NBD",
+          "TPR_B2B7X0": "TIER_4C_NO_NBD_NO_REPEAT_LOW_SIGNAL"
+        }
+      },
+      "fixture_B": {
+        "candidate_count": 6,
+        "intron_bp": 49,
+        "spliced_locus_copies": 2,
+        "stage6_comprehensive_refine_count": 3,
+        "stage6_refine_count": 1,
+        "strict_candidate_count": 3,
+        "tiers": {
+          "ATG1_Q3ZDQ4": "TIER_4A_REPEAT_ONLY_NO_NBD",
+          "HETE_A7IQW3": "TIER_1A_HIGH_CONFIDENCE",
+          "HETE_AAL37299": "TIER_1A_HIGH_CONFIDENCE",
+          "HETE_Q8X1P4": "TIER_1B_NEEDS_REVIEW",
+          "KELCH_A0A090DCW7": "TIER_4A_REPEAT_ONLY_NO_NBD",
+          "TPR_B2B7X0": "TIER_4C_NO_NBD_NO_REPEAT_LOW_SIGNAL"
+        }
+      }
+    },
+    "stages_completed_per_sample": 8,
+    "status": "passed",
+    "tsv_compatibility": [
+      "mixed-case headers",
+      "masked genome fallback",
+      "primary genome precedence",
+      "NLR_PROFILE alias",
+      "per-sample DISCOVERY_MODE"
+    ]
+  },
+  "installed_package": {
+    "fixture_self_test": "VERIFIED",
+    "fresh_python_environment": true,
+    "outside_source_tree": true,
+    "pip_check": "PASSED",
+    "production_model_self_test": "NOT_REQUESTED",
+    "python_distributions": {
+      "PyYAML": "6.0.3",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "fonttools": "4.66.1",
+      "funlr": "0.5.0a3",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.8",
+      "numpy": "1.26.4",
+      "packaging": "26.3",
+      "pandas": "2.2.3",
+      "pillow": "12.3.0",
+      "pip": "25.0.1",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2026.4",
+      "six": "1.17.0",
+      "tzdata": "2026.5"
+    },
+    "utilities": [
+      "doctor --self-test",
+      "input-qc",
+      "model-inventory",
+      "benchmark"
+    ],
+    "version": "0.5.0a3",
+    "wheel_package_files_matching_source": 65,
+    "wheel_sha256": "b6cc71b7d3c3874d9ef7515e1cd96e30f6da01b638e26d7699e0eeacdb173dce"
+  },
+  "installed_status_and_report": {
+    "html_export": "PASSED",
+    "html_sha256": "00cccf21d01b38abd1a2ce292d1ebc5f3001bd03ccce937766a19648ed9fe94c",
+    "integrity": {
+      "changed_count": 0,
+      "checked_files": 252,
+      "expected_files": 252,
+      "invalid_record_count": 0,
+      "issues": [],
+      "matched_files": 252,
+      "missing_count": 0,
+      "scope": "Recorded stage and final output files; original inputs, tools, and manifest authenticity are not revalidated.",
+      "status": "VERIFIED",
+      "unreadable_count": 0,
+      "unsafe_count": 0
+    },
+    "output_integrity": "VERIFIED",
+    "visual_render_review": "NOT_PERFORMED"
+  },
+  "not_established": [
+    "No new full-genome native run",
+    "No independent biological accuracy benchmark",
+    "No clean Conda-lock installation or container execution in this validation",
+    "Hosted CI not executed during local preparation",
+    "Production model redistribution and complete construction history remain unresolved"
+  ],
+  "platform": {
+    "machine": "arm64",
+    "release": "23.6.0",
+    "system": "Darwin"
+  },
+  "public_demo": {
+    "candidate_count": 6,
+    "completed_stages": 8,
+    "funlr_version": "0.5.0a3",
+    "intron_bp": 49,
+    "resume_reused_stages": 8,
+    "stage6_comprehensive_refine_count": 3,
+    "stage6_refine_count": 1,
+    "status": "passed",
+    "strict_candidate_count": 3,
+    "tiers": {
+      "ATG1_Q3ZDQ4": "TIER_4A_REPEAT_ONLY_NO_NBD",
+      "HETE_A7IQW3": "TIER_1A_HIGH_CONFIDENCE",
+      "HETE_AAL37299": "TIER_1A_HIGH_CONFIDENCE",
+      "HETE_Q8X1P4": "TIER_1B_NEEDS_REVIEW",
+      "KELCH_A0A090DCW7": "TIER_4A_REPEAT_ONLY_NO_NBD",
+      "TPR_B2B7X0": "TIER_4C_NO_NBD_NO_REPEAT_LOW_SIGNAL"
+    }
+  },
+  "public_demo_decisions_match_previous_alpha": true,
+  "schema_version": 1,
+  "scope": "Maintenance simplification of the portable alpha; scientific decision rules and execution safeguards retained.",
+  "source_example_cohort": {
+    "cohort_integrity": "VERIFIED",
+    "resume_preserved_both_stage_states": true,
+    "samples": {
+      "demo_a": {
+        "candidate_count": 6,
+        "intron_bp": 49,
+        "spliced_locus_copies": 2,
+        "stage6_comprehensive_refine_count": 3,
+        "stage6_refine_count": 1,
+        "strict_candidate_count": 3,
+        "tiers": {
+          "ATG1_Q3ZDQ4": "TIER_4A_REPEAT_ONLY_NO_NBD",
+          "HETE_A7IQW3": "TIER_1A_HIGH_CONFIDENCE",
+          "HETE_AAL37299": "TIER_1A_HIGH_CONFIDENCE",
+          "HETE_Q8X1P4": "TIER_1B_NEEDS_REVIEW",
+          "KELCH_A0A090DCW7": "TIER_4A_REPEAT_ONLY_NO_NBD",
+          "TPR_B2B7X0": "TIER_4C_NO_NBD_NO_REPEAT_LOW_SIGNAL"
+        }
+      },
+      "demo_b": {
+        "candidate_count": 6,
+        "intron_bp": 49,
+        "spliced_locus_copies": 2,
+        "stage6_comprehensive_refine_count": 3,
+        "stage6_refine_count": 1,
+        "strict_candidate_count": 3,
+        "tiers": {
+          "ATG1_Q3ZDQ4": "TIER_4A_REPEAT_ONLY_NO_NBD",
+          "HETE_A7IQW3": "TIER_1A_HIGH_CONFIDENCE",
+          "HETE_AAL37299": "TIER_1A_HIGH_CONFIDENCE",
+          "HETE_Q8X1P4": "TIER_1B_NEEDS_REVIEW",
+          "KELCH_A0A090DCW7": "TIER_4A_REPEAT_ONLY_NO_NBD",
+          "TPR_B2B7X0": "TIER_4C_NO_NBD_NO_REPEAT_LOW_SIGNAL"
+        }
+      }
+    },
+    "source_example_paths": "PASSED"
+  },
+  "source_tests": {
+    "command": "PYTHONPATH=src python -m pytest tests -q -p no:cacheprovider",
+    "passed": 589,
+    "pytest": "9.1.1",
+    "python": "3.12.14",
+    "seconds": 152.88,
+    "skip_scope": [
+      "Two optional real-tool pytest demos, executed separately from the installed wheel",
+      "One optional external reference-data test"
+    ],
+    "skipped": 3,
+    "source_file_permissions": "0644",
+    "subtests_passed": 4,
+    "warning_scope": "Existing pandas future-downcasting warning",
+    "warnings": 1
+  },
+  "static_preservation": {
+    "all_configurations_exact_match": true,
+    "base_commit": "907967ec8330a0cb669b6b9a7959d7f1d5205b23",
+    "canonical_resource_count": 18,
+    "canonical_resources_unchanged": [
+      {
+        "bytes": 1374,
+        "path": "src/funlr/data/model_snapshot.json",
+        "sha256": "0f616000a37772054848c36730fa3612ad43bb1bde0246155a40514d3e86819f"
+      },
+      {
+        "bytes": 5160,
+        "path": "src/funlr/data/model_sources.json",
+        "sha256": "c1b067e5d3dd1b4cdccef012738b4db9a006e57e15dfc52441743454aaf24ec3"
+      },
+      {
+        "bytes": 4889,
+        "path": "src/funlr/data/public_sequences/DATA_LICENSES.md",
+        "sha256": "7c2b12578688b743ad9a0cafc850961c5626256c84846ca447a5bae1c1c8c72b"
+      },
+      {
+        "bytes": 20888,
+        "path": "src/funlr/data/public_sequences/PROVENANCE.json",
+        "sha256": "3465051e18f3687618b08e8090a758de98fa34bb21116d757fc189d59eb5815c"
+      },
+      {
+        "bytes": 975,
+        "path": "src/funlr/data/public_sequences/annotation.gff3",
+        "sha256": "2248a99ab61f974cec9057d538397fae34abf210d96bfa536e0ba3d59a3efe7c"
+      },
+      {
+        "bytes": 681,
+        "path": "src/funlr/data/public_sequences/config.yaml",
+        "sha256": "5d2629136df723c3e3a3eaee933f4ca967afdf63507fe50c2e9f481fae55af8f"
+      },
+      {
+        "bytes": 161400,
+        "path": "src/funlr/data/public_sequences/db/nbd.hmm",
+        "sha256": "f697ef5443ef9d0e0aca1d5f81817ec1b367d7aa8c3b393ae02f4b744ed2236f"
+      },
+      {
+        "bytes": 975643,
+        "path": "src/funlr/data/public_sequences/db/pfam_mini.hmm",
+        "sha256": "01980d6ab2625f67c9229303ae43268d22eb13d36bb3ad2214273057c5ee848e"
+      },
+      {
+        "bytes": 692,
+        "path": "src/funlr/data/public_sequences/emapper.annotations",
+        "sha256": "c6ddb03610c12f6228d92b2acba8e6f5fa2c92b2e4480afcfde677181409b751"
+      },
+      {
+        "bytes": 91360,
+        "path": "src/funlr/data/public_sequences/genome.fa",
+        "sha256": "957af612ef0d37423b91011a6cb8124384b79dc828607089d972d1b7ff6adbda"
+      },
+      {
+        "bytes": 6575,
+        "path": "src/funlr/data/public_sequences/proteins.faa",
+        "sha256": "8805d7a23ece92ef581aa86388980d93de2c55cf4a52e4b1625888e33adee917"
+      },
+      {
+        "bytes": 2452,
+        "path": "tests/fixtures/public_demo_v3/final_results/nlr_final_report.tsv",
+        "sha256": "5a5f5e819ea13070d0d2697109b89cf37f71e43069c6d9dcf391f73efe2a8a47"
+      },
+      {
+        "bytes": 1800,
+        "path": "tests/fixtures/public_demo_v3/final_results/nlr_strict_candidates.tsv",
+        "sha256": "53637a10eb53aeaf0e9f207a3a4263428578c49efc45c506add7116ddfb6c075"
+      },
+      {
+        "bytes": 1191,
+        "path": "tests/fixtures/public_demo_v3/results/stage5/gff/miniprot.gff3",
+        "sha256": "22e5a8b8c1e1d1c657abdf172d058bd89f2a4651e385c47602f978db3d190f3f"
+      },
+      {
+        "bytes": 38,
+        "path": "tests/fixtures/public_demo_v3/results/stage6/comprehensive/queries/exonerate_refine_ids.work.txt",
+        "sha256": "13962ad856f9d736423a2e0873dc85735537994377818affd19388b786f7b14b"
+      },
+      {
+        "bytes": 173,
+        "path": "tests/fixtures/public_demo_v3/results/stage6/comprehensive/tables/exonerate_summary.tsv",
+        "sha256": "0f3922e8451d599370ea627fb4ac3916a88c37bdd96632d9b927d808a829625a"
+      },
+      {
+        "bytes": 12,
+        "path": "tests/fixtures/public_demo_v3/results/stage6/queries/exonerate_refine_ids.work.txt",
+        "sha256": "da80cb2d81ba12f70d96af40d81e37961a2683ca7e36774ccab342a14b4cdefe"
+      },
+      {
+        "bytes": 88,
+        "path": "tests/fixtures/public_demo_v3/results/stage6/tables/exonerate_summary.tsv",
+        "sha256": "cb6f97a64b3f360a83bd7c2c0fd89ac1ada0561f384ec7bb334aac11c568657c"
+      }
+    ],
+    "configuration_cases": 20,
+    "configuration_identity_sha256": "5bfbabe928ce04176b73022cf4653d7200b5d74808cc9b3bb4990702f82556af",
+    "demo_manifest_all_10_asset_hashes_verified": true,
+    "equivalent_sha256_helpers_boundary_cases": [
+      {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 1,
+        "sha256": "f67ab10ad4e4c53121b6a5fe4da9c10ddee905b978d3788d2723d7bfacbe28a9"
+      },
+      {
+        "bytes": 1048575,
+        "sha256": "c2f6abad98bf1244b869bbc0091c1401f1776dbf9dfd613ec384edcf53d384ec"
+      },
+      {
+        "bytes": 1048576,
+        "sha256": "9b6afc9867d1320f8516d6186666e1df2ad30114b213bf328dfd3cf57d3875e7"
+      },
+      {
+        "bytes": 1048577,
+        "sha256": "bbcff5cababf216b33622f1b3a2ce4d7ab6151993e3b2e3c5cebd32f8cd22dd5"
+      },
+      {
+        "bytes": 2300000,
+        "sha256": "9492ea0ca04f08265bf693fd519022ad04455f8faf0609c6e26851cf53a573d3"
+      }
+    ],
+    "execution_safeguard_modules_unchanged": [
+      "src/funlr/validation.py",
+      "src/funlr/core/runner.py",
+      "src/funlr/core/tools.py",
+      "src/funlr/stage_worker.py"
+    ],
+    "legacy_model_snapshot_bytes_identical_to_canonical_copy": true,
+    "module_checks": [
+      {
+        "base_sha256": "42176fc9dc5beb12996848c2cbcaac3f4d31b56c6696afc26678befc46f30793",
+        "path": "src/funlr/config.py",
+        "removed_functions": [
+          "FunlrConfig.section"
+        ],
+        "retained_functions": 12,
+        "working_sha256": "ccd358a3919c8a69cd6147a49bb4f2cdc1798e68e8e99378b099c998758687fb"
+      },
+      {
+        "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "src/funlr/parsers/__init__.py",
+        "removed_functions": [],
+        "retained_functions": 0,
+        "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "base_sha256": "0606993f4a8fd919864d5b9b42d2417a27b7085f5948aee29df4711bae57ac46",
+        "path": "src/funlr/parsers/eggnog.py",
+        "removed_functions": [],
+        "retained_functions": 1,
+        "working_sha256": "0606993f4a8fd919864d5b9b42d2417a27b7085f5948aee29df4711bae57ac46"
+      },
+      {
+        "base_sha256": "29d5bb2a0159b7591f77688e5b11571c83fbc8e49a9d08f86120f9939ee91049",
+        "path": "src/funlr/parsers/fasta.py",
+        "removed_functions": [],
+        "retained_functions": 4,
+        "working_sha256": "29d5bb2a0159b7591f77688e5b11571c83fbc8e49a9d08f86120f9939ee91049"
+      },
+      {
+        "base_sha256": "75b5b9707499b083cfc81f3b2745199b7fc1d3f0b0844631f00a36605eaa07a9",
+        "path": "src/funlr/parsers/gff.py",
+        "removed_functions": [
+          "exonerate_locus_summary",
+          "read_transcript_coords"
+        ],
+        "retained_functions": 5,
+        "working_sha256": "ff6a3f9531c2316228d89e821a144a928b3693848776aa76cc3035b57fdf062e"
+      },
+      {
+        "base_sha256": "9540057c06352e0b250877436d2b6170d6ef79b4fcf514952478fe32f000285a",
+        "path": "src/funlr/parsers/hmmer.py",
+        "removed_functions": [],
+        "retained_functions": 1,
+        "working_sha256": "9540057c06352e0b250877436d2b6170d6ef79b4fcf514952478fe32f000285a"
+      },
+      {
+        "base_sha256": "c2126f48bacb2ffe5cecc8e2990f41c9e673269a7185cae893a59f9ce66ed9e4",
+        "path": "src/funlr/stages/__init__.py",
+        "removed_functions": [],
+        "retained_functions": 0,
+        "working_sha256": "c2126f48bacb2ffe5cecc8e2990f41c9e673269a7185cae893a59f9ce66ed9e4"
+      },
+      {
+        "base_sha256": "da53c02de40af74505cd209bb2451c5d69fb1b63f9dee033e668557861f74e72",
+        "path": "src/funlr/stages/_architecture.py",
+        "removed_functions": [],
+        "retained_functions": 1,
+        "working_sha256": "da53c02de40af74505cd209bb2451c5d69fb1b63f9dee033e668557861f74e72"
+      },
+      {
+        "base_sha256": "67144210f55c35d82566fde7a0b9f352e87daacfc9151bbccba8d42f4de7ff16",
+        "path": "src/funlr/stages/_architecture_run.py",
+        "removed_functions": [],
+        "retained_functions": 1,
+        "working_sha256": "67144210f55c35d82566fde7a0b9f352e87daacfc9151bbccba8d42f4de7ff16"
+      },
+      {
+        "base_sha256": "c27f904349a14c7cf742f4021f8cc66ba1435c68313374a6ac461edcda72d420",
+        "path": "src/funlr/stages/_discovery.py",
+        "removed_functions": [],
+        "retained_functions": 4,
+        "working_sha256": "c27f904349a14c7cf742f4021f8cc66ba1435c68313374a6ac461edcda72d420"
+      },
+      {
+        "base_sha256": "f3194e74a27fccc48fc7d299572e68f37d471b44cb2ce955cc0a81c1252c6549",
+        "path": "src/funlr/stages/_discovery_run.py",
+        "removed_functions": [],
+        "retained_functions": 5,
+        "working_sha256": "f3194e74a27fccc48fc7d299572e68f37d471b44cb2ce955cc0a81c1252c6549"
+      },
+      {
+        "base_sha256": "e5477f1ef6487235eaec8ae669a8215b094e8bb80cc17b9e7f0f57f3b2aa8154",
+        "path": "src/funlr/stages/_inputs.py",
+        "removed_functions": [],
+        "retained_functions": 3,
+        "working_sha256": "e5477f1ef6487235eaec8ae669a8215b094e8bb80cc17b9e7f0f57f3b2aa8154"
+      },
+      {
+        "base_sha256": "85e23873e47344e0c90e1623c339d35e24b2ef786d6e422f05e309c9fa7326cc",
+        "path": "src/funlr/stages/_settings.py",
+        "removed_functions": [],
+        "retained_functions": 2,
+        "working_sha256": "4f40b45f835f277e4195ec39088147cb9b186c1db4c831f9ecee286416dd2eba"
+      },
+      {
+        "base_sha256": "8aeff7ec1a947d3b751465a0ea2a324c8f75d6adf900a3e583d542559ec37173",
+        "path": "src/funlr/stages/annotation_export.py",
+        "removed_functions": [],
+        "retained_functions": 5,
+        "working_sha256": "8aeff7ec1a947d3b751465a0ea2a324c8f75d6adf900a3e583d542559ec37173"
+      },
+      {
+        "base_sha256": "d7c835152665b3cc16f0b45bac3ee0fad0826f8cdcd3bfa7a296089817191eac",
+        "path": "src/funlr/stages/architecture_v3.py",
+        "removed_functions": [],
+        "retained_functions": 4,
+        "working_sha256": "d7c835152665b3cc16f0b45bac3ee0fad0826f8cdcd3bfa7a296089817191eac"
+      },
+      {
+        "base_sha256": "a913e422f917fb5a80d34c9d541c05647fe9dee08dd61d2433896dca823edde7",
+        "path": "src/funlr/stages/reporting_v3.py",
+        "removed_functions": [],
+        "retained_functions": 6,
+        "working_sha256": "a913e422f917fb5a80d34c9d541c05647fe9dee08dd61d2433896dca823edde7"
+      },
+      {
+        "base_sha256": "0eeb55d8cf39b560eaf835f1a369af39a1a23437d8429dc79fb1965c354a38a6",
+        "path": "src/funlr/stages/rescue_v3.py",
+        "removed_functions": [],
+        "retained_functions": 17,
+        "working_sha256": "0eeb55d8cf39b560eaf835f1a369af39a1a23437d8429dc79fb1965c354a38a6"
+      },
+      {
+        "base_sha256": "ee5749b40d1d73b316ae4abd545b22e50963f30921cea23e44d2509c6fa012fd",
+        "path": "src/funlr/stages/stage0_validate.py",
+        "removed_functions": [],
+        "retained_functions": 5,
+        "working_sha256": "eff5acaccca42749fb7d74663efdcbbdfbda92f46785d83bef27fa1f8b179055"
+      },
+      {
+        "base_sha256": "3cbabf14be01c23863c3b14ef29a835097d7ee82e98869b23ddf8efdca912006",
+        "path": "src/funlr/stages/stage1_discover.py",
+        "removed_functions": [
+          "_ensure_pressed"
+        ],
+        "retained_functions": 3,
+        "working_sha256": "4e404501f884b075dfa166338859914049ac50fd0f095f9855df2ba8fece0181"
+      },
+      {
+        "base_sha256": "2307bc2265fae86f0e0167979abc016090f11dc1c6558d4dd9b3685f3c996a86",
+        "path": "src/funlr/stages/stage2_architecture.py",
+        "removed_functions": [
+          "_ensure_pressed"
+        ],
+        "retained_functions": 5,
+        "working_sha256": "fe68f26604325cf5be221fe5ccc149e9d375733c6d52a3dfd75b526333179b2e"
+      },
+      {
+        "base_sha256": "15d8eb34158bae14aa73838524e944bfad882e5adbb9324993d1a8dc5ae3e98a",
+        "path": "src/funlr/stages/stage3_tier.py",
+        "removed_functions": [
+          "write_outputs"
+        ],
+        "retained_functions": 15,
+        "working_sha256": "8cfa723e9ab5e638efa3e6b0d9851eaa44368abac5cb92804aae2d2dd0c72b09"
+      },
+      {
+        "base_sha256": "3746f2674b272bd01066b8c155df99e99ebd093fbc5ec42991e92ac52136b3a5",
+        "path": "src/funlr/stages/stage4_export.py",
+        "removed_functions": [],
+        "retained_functions": 6,
+        "working_sha256": "3746f2674b272bd01066b8c155df99e99ebd093fbc5ec42991e92ac52136b3a5"
+      },
+      {
+        "base_sha256": "345235d2cdce3bbbe94f047542cec1a93782c88877f8c0677111615c859f7123",
+        "path": "src/funlr/stages/stage5_miniprot.py",
+        "removed_functions": [
+          "write_manifest",
+          "write_refine_ids"
+        ],
+        "retained_functions": 6,
+        "working_sha256": "a752c80438d4c69e67ea638d354ea037739212ea657dd2a225589395a9f9102d"
+      },
+      {
+        "base_sha256": "979041495cc56a024adc74adf1b80d4678ffe660d26cad18aeff3deaff1f75f7",
+        "path": "src/funlr/stages/stage6_exonerate.py",
+        "removed_functions": [
+          "_write_empty_parse_outputs",
+          "read_id_list",
+          "write_id_list",
+          "write_manifest"
+        ],
+        "retained_functions": 3,
+        "working_sha256": "ab687a3ee416a5127721fe7014ba36bb4a0ecfea080aa93e3de5bb7bce9e53f7"
+      },
+      {
+        "base_sha256": "4a2db2689f16a40b66ddd16fd3da750b258950dd384afdcb42446e3dfb3154b9",
+        "path": "src/funlr/stages/stage7_finalize.py",
+        "removed_functions": [
+          "write_bed_pair"
+        ],
+        "retained_functions": 17,
+        "working_sha256": "12ccf8630be3a922142d42e772bbffb7ed94efe6d086d96793f7a78a89a87f86"
+      },
+      {
+        "base_sha256": "85941b081acd3f7c59ed87544135eae526d8c8aeb08de1ec18bbd22bb52631c2",
+        "path": "src/funlr/stages/tiering.py",
+        "removed_functions": [],
+        "retained_functions": 13,
+        "working_sha256": "85941b081acd3f7c59ed87544135eae526d8c8aeb08de1ec18bbd22bb52631c2"
+      },
+      {
+        "base_sha256": "26b411ef464d47fb400ba324b11f04be4f7c9b77c60b0f2eddfe25119fb99ccd",
+        "path": "src/funlr/updated_defaults.py",
+        "removed_functions": [],
+        "retained_functions": 0,
+        "working_sha256": "26b411ef464d47fb400ba324b11f04be4f7c9b77c60b0f2eddfe25119fb99ccd"
+      }
+    ],
+    "normalized_canned_fixtures_equivalent": [
+      {
+        "file": "custom.domtblout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "pfam.domtblout",
+        "sha256": "e61955499686d28290013338ce16bf8d606c3491282833d09aa906a4cf8cdca3"
+      },
+      {
+        "file": "nbd.domtblout",
+        "sha256": "6cf37ca335f041b27a10cd1cfafa2cd4871e8b95fbb5d65f88cdbf1a1a42beda"
+      }
+    ],
+    "removed_demo_duplicate_files_match_canonical_bytes": [
+      "examples/demo/DATA_LICENSES.md",
+      "examples/demo/PROVENANCE.json",
+      "examples/demo/annotation.gff3",
+      "examples/demo/config.yaml",
+      "examples/demo/db/nbd.hmm",
+      "examples/demo/db/pfam_mini.hmm",
+      "examples/demo/emapper.annotations",
+      "examples/demo/genome.fa",
+      "examples/demo/proteins.faa"
+    ],
+    "removed_functions": 13,
+    "retained_functions_ast_identical": 144,
+    "runner_all_functions_except_equivalent_hash_helper_identical": true,
+    "scientific_defaults": 81,
+    "scientific_modules": 27,
+    "stage_helper_defaults": 30,
+    "unchanged_synthetic_fixture_resources": [
+      {
+        "bytes": 1608,
+        "path": "tests/fixtures/synthetic/annotation.gff3",
+        "sha256": "7cc81ca984b3c951ceb93232d26ec02f76cdbba948d2e6608c79babf3c5db92c"
+      },
+      {
+        "bytes": 0,
+        "path": "tests/fixtures/synthetic/canned/custom.domtblout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 150,
+        "path": "tests/fixtures/synthetic/canned/exonerate/FUN_000009-T1.gff",
+        "sha256": "d311b7dfda7fed9b3a24c9edcea73db384e4ddd64a5d130e879a390c510e0837"
+      },
+      {
+        "bytes": 390,
+        "path": "tests/fixtures/synthetic/canned/miniprot.gff3",
+        "sha256": "11a600f92be596ad93fbc525fb6572ceae712619560cbf842c3095ea29d4ca91"
+      },
+      {
+        "bytes": 39,
+        "path": "tests/fixtures/synthetic/db/custom.hmm",
+        "sha256": "7121688156b9bd998de16a925d308123b439e3dc282a0a016a1c0f4611e6117b"
+      },
+      {
+        "bytes": 36,
+        "path": "tests/fixtures/synthetic/db/nbd.hmm",
+        "sha256": "10399222c3e75849c00060fd971b062d7f0e2312f38f45955c932bff0f022ed0"
+      },
+      {
+        "bytes": 37,
+        "path": "tests/fixtures/synthetic/db/pfam.hmm",
+        "sha256": "422f4f534fc4827cebc0fc92b9fa719c8e9a94dd9304e0fd870d45356a7fadd0"
+      },
+      {
+        "bytes": 935,
+        "path": "tests/fixtures/synthetic/emapper.annotations",
+        "sha256": "4e4078a1ecab41ec213fb2672daad0fc8b8ab19925059f5ba47720848091d7f6"
+      },
+      {
+        "bytes": 193216,
+        "path": "tests/fixtures/synthetic/genome.fa",
+        "sha256": "a4c18bbdcde84c6300342f40d05ddbe943362d29a94e3dfc6b3a9b40a38cf36d"
+      },
+      {
+        "bytes": 8399,
+        "path": "tests/fixtures/synthetic/proteins.faa",
+        "sha256": "a0b9aa425b440c97df693ed21ee2e2dd8d937252e24252311512017fa87671a7"
+      }
+    ]
+  },
+  "synthetic_demo": {
+    "completed_stages": 8,
+    "funlr_version": "0.5.0a3",
+    "positive_exonerate_alignment_rows": 1,
+    "resume_reused_stages": 8,
+    "status": "passed"
+  },
+  "version": "0.5.0a3"
+}

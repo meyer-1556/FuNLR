@@ -43,7 +43,7 @@ def _run(fixture, out, env, config):
 
 
 def test_updated_science_reproduces_across_fresh_runs_and_equivalent_configs(tmp_path):
-    fixture = smoke._prepare_fixture(tmp_path / "fixture")
+    fixture = shutil.copytree(smoke.FIXTURE, tmp_path / "fixture")
     shim_dir = tmp_path / "shims"
     shutil.copytree(REPO / "tests/integration/shims", shim_dir)
     for path in shim_dir.iterdir():

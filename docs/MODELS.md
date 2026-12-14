@@ -54,7 +54,7 @@ them. A source citation is not a license grant or a specificity claim.
 The checked reference inventory is [MODEL_INVENTORY.json](MODEL_INVENTORY.json).
 It contains metadata and hashes, not HMM parameter matrices. The versioned
 library metadata ships in `funlr/data/model_sources.json`; snapshot identities
-ship in `funlr/data/model_snapshot.json`. The supporting audit is
+ship in [model_snapshot.json](../src/funlr/data/model_snapshot.json). The supporting audit is
 [MODEL_SOURCE_AUDIT.json](MODEL_SOURCE_AUDIT.json).
 
 ## What the source audit establishes

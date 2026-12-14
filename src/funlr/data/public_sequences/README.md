@@ -20,8 +20,8 @@ a positive Exonerate alignment. Neither demo requires a database download.
 To inspect or run these source files directly, use the supplied configuration:
 
 ```bash
-funlr validate --config /path/to/FuNLR/examples/demo/config.yaml
-funlr run --config /path/to/FuNLR/examples/demo/config.yaml
+funlr validate --config /path/to/FuNLR/src/funlr/data/public_sequences/config.yaml
+funlr run --config /path/to/FuNLR/src/funlr/data/public_sequences/config.yaml
 ```
 
 Configuration paths resolve relative to `config.yaml`, including its `output`
@@ -52,7 +52,7 @@ source URLs, transformations, and verification boundaries are recorded in
 [PROVENANCE.json](PROVENANCE.json). Source endpoints may change; the recorded
 accession versions and hashes identify this specific fixture.
 
-## Observed behavior in the merged implementation
+## Observed behavior
 
 A real-tool run of the pipeline produced six candidates:
 
@@ -96,7 +96,7 @@ miniature databases. Plotting and annotation tagging remain enabled. Protein
 translation is disabled because the handwritten GFF3 has no CDS features;
 adding invented CDS models would misrepresent this example. The same settings
 apply to the one-command demo and manual configuration. See
-`docs/RESCUE.md` in a source
+[the rescue guide](../../../../docs/RESCUE.md) in a source
 checkout for the updated rescue and reporting rules.
 
 ## Sources and reuse

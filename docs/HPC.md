@@ -4,7 +4,7 @@ FuNLR runs one annotated genome on one compute node. The Python application does
 
 ## Prepare the environment and configuration
 
-Install on a node that permits network access and environment creation, using a prefix visible from the compute nodes. The compute node must have a compatible OS and architecture; an installed Conda prefix is not assumed relocatable. Check the environment from an allocation with `funlr doctor --demo`, which also checks hmmbuild for the installation demonstration. Default production output uses gffread for integration and headless Matplotlib for plots. R and its packages are required only when `reporting.plot_backend: r` is selected. See [INSTALLATION.md](INSTALLATION.md).
+Install on a node that permits network access and environment creation, using a prefix visible from the compute nodes. The compute node must have a compatible OS and architecture; an installed Conda prefix is not assumed relocatable. Check the environment from an allocation with `funlr doctor --self-test`, which checks the demo dependency and the bundled fixture checksums without running an analysis. Default production output uses gffread for integration and headless Matplotlib for plots. R and its packages are required only when `reporting.plot_backend: r` is selected. See [INSTALLATION.md](INSTALLATION.md).
 
 Use your site's supported Apptainer setup if a container is preferable. Build or obtain and test the image before submitting production work, and bind the input/database/output locations as required by that site. The repository's container instructions are in [CONTAINERS.md](CONTAINERS.md); cluster-specific container policies still apply. Scheduler and container combinations have not been universally validated.
 

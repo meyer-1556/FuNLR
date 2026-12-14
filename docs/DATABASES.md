@@ -2,7 +2,7 @@
 
 FuNLR requires versioned HMM libraries for the evidence channels selected in its
 configuration. The fixed reference snapshot records profile counts, file sizes
-and SHA-256 values in [MODEL_SNAPSHOT.json](MODEL_SNAPSHOT.json). These identities
+and SHA-256 values in [model_snapshot.json](../src/funlr/data/model_snapshot.json). These identities
 make a particular collection reproducible; they do not establish that every
 profile is NLR-specific or that the collection can be rebuilt from original
 sequence sources.

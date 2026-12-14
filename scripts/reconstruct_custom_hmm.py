@@ -11,7 +11,7 @@ def main():
     parser.add_argument('--models-dir',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
-    metadata=json.loads((Path(__file__).resolve().parents[1]/'docs/MODEL_SNAPSHOT.json').read_text())
+    metadata=json.loads((Path(__file__).resolve().parents[1]/'src/funlr/data/model_snapshot.json').read_text())
     expected={r['file']:r['sha256'] for r in metadata['libraries']}
     pieces=[]
     for name in ('NLR_effectors_combined.hmm','NLR_sensors_combined.hmm'):

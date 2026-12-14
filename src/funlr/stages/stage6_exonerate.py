@@ -6,18 +6,15 @@ merges the per-query GFFs, and summarizes loci.
 
 from __future__ import annotations
 
-from collections import OrderedDict
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
-
-import pandas as pd
 
 from funlr.core.context import RunContext
 from funlr.core.errors import StageError
 from funlr.core.tools import require_tools
 from funlr.parsers.fasta import fasta_ids
-from funlr.parsers.gff import exonerate_locus_summary, read_exonerate_features
+from funlr.parsers.gff import read_exonerate_features
 
 STAGE_NUMBER = 6
 STAGE_NAME = "exonerate"
@@ -37,17 +34,6 @@ def apply_exon_maxn(ids: list[str], exon_maxn: int) -> list[str]:
     if exon_maxn == 0:
         return list(ids)
     return list(ids)[:exon_maxn]
-
-
-def read_id_list(path: Path) -> list[str]:
-    with open(path) as fh:
-        return [line.strip() for line in fh if line.strip()]
-
-
-def write_id_list(ids: list[str], out_path: Path) -> None:
-    with open(out_path, "w") as out:
-        for pid in ids:
-            out.write(pid + "\n")
 
 
 def merge_gffs(per_query_gffs: list[tuple[str, Path]], out_path: Path) -> int:
@@ -76,18 +62,6 @@ def merge_gffs(per_query_gffs: list[tuple[str, Path]], out_path: Path) -> int:
                     out.write("\t".join(fields) + "\n")
                     n_features += 1
     return n_features
-
-
-def write_manifest(paths: "OrderedDict[str, Path]", out_path: Path) -> None:
-    with open(out_path, "w") as out:
-        out.write("label\tpath\n")
-        for label, path in paths.items():
-            out.write(f"{label}\t{path}\n")
-
-
-def _write_empty_parse_outputs(summary_tsv: Path, counts_tsv: Path) -> None:
-    pd.DataFrame(columns=SUMMARY_COLUMNS).to_csv(summary_tsv, sep="\t", index=False)
-    pd.DataFrame(columns=COUNTS_COLUMNS).to_csv(counts_tsv, sep="\t", index=False)
 
 
 # ---------------------------------------------------------------------------

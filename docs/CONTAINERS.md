@@ -9,17 +9,17 @@ Both recipes pin `mambaorg/micromamba:2.9.0` to the Linux amd64 OCI manifest dig
 From the repository root, with Docker available:
 
 ```bash
-docker build --platform linux/amd64 --tag funlr:0.5.0a1 .
-docker run --rm --platform linux/amd64 funlr:0.5.0a1 doctor --demo
+docker build --platform linux/amd64 --tag funlr:0.5.0a4 .
+docker run --rm --platform linux/amd64 funlr:0.5.0a4 doctor --self-test
 mkdir -p "$PWD/docker-output"
 docker run --rm --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
   --mount "type=bind,src=$PWD/docker-output,dst=/output" \
-  funlr:0.5.0a1 demo --outdir /output/demo
+  funlr:0.5.0a4 demo --outdir /output/demo
 docker run --rm --platform linux/amd64 \
   --user "$(id -u):$(id -g)" \
   --mount "type=bind,src=$PWD/docker-output,dst=/output" \
-  funlr:0.5.0a1 demo --dataset public-sequences --outdir /output/public-demo
+  funlr:0.5.0a4 demo --dataset public-sequences --outdir /output/public-demo
 ```
 
 The explicit platform selects the Linux amd64 dependencies, including when the host is an ARM Mac. Running as the invoking user's UID/GID keeps bind-mounted result files writable by that user on Linux. The test writes `docker-output/demo/evidence.json`; successful evidence records eight completed stages, eight reused stages, and positive Exonerate output. [Docker build platform option](https://docs.docker.com/reference/cli/docker/buildx/build/#platform), [Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
@@ -31,15 +31,15 @@ For real data, bind the input/database directories read-only and an output direc
 On a Linux x86_64 machine with Apptainer build support, start at the repository root:
 
 ```bash
-apptainer build --fakeroot funlr-0.5.0a1.sif Apptainer.def
-apptainer exec --cleanenv funlr-0.5.0a1.sif funlr doctor --demo
+apptainer build --fakeroot funlr-0.5.0a4.sif Apptainer.def
+apptainer exec --cleanenv funlr-0.5.0a4.sif funlr doctor --self-test
 mkdir -p "$PWD/apptainer-output"
 apptainer run --cleanenv \
   --bind "$PWD/apptainer-output:/output" \
-  funlr-0.5.0a1.sif demo --outdir /output/demo
+  funlr-0.5.0a4.sif demo --outdir /output/demo
 apptainer run --cleanenv \
   --bind "$PWD/apptainer-output:/output" \
-  funlr-0.5.0a1.sif demo --dataset public-sequences --outdir /output/public-demo
+  funlr-0.5.0a4.sif demo --dataset public-sequences --outdir /output/public-demo
 ```
 
 The definition builds directly from the pinned base and explicit lock; it does not require a prepublished FuNLR image or a Docker daemon. Its `%test` checks the Python installation and external executables. The full demo is then run against the resulting SIF. If an HPC site does not permit local image builds, build the SIF on a permitted Linux builder and copy it to the cluster. Apptainer's build permissions and namespace support are host requirements. [Apptainer definition files](https://apptainer.org/docs/user/latest/definition_files.html), [Apptainer installation requirements](https://apptainer.org/docs/admin/latest/installation.html)
@@ -54,8 +54,8 @@ The recipe uses `source.path` because a public release archive does not yet exis
 
 ## CI evidence and its limits
 
-`.github/workflows/tests.yml` runs ordinary regression tests on Python 3.11 and 3.12 and builds a wheel and source distribution. Its installation matrix exercises `install.py` on Linux x86_64 (`ubuntu-24.04`) and native Apple Silicon (`macos-14`), using each platform's lock. Both jobs are configured to reinstall the built wheel outside the checkout and run `doctor`, the synthetic installation demo, and the packaged public-sequence example. A separate job builds the Docker image and runs both cases with a writable output bind. The synthetic case requires positive Exonerate output and verified resume. The public case requires eight completed stages, six candidates, three strict candidates, and checked refinement alignments. The workflow saves distribution files and test evidence as GitHub Actions artifacts. It does not push images, upload to package channels, or require registry credentials. [GitHub runner architectures](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+`.github/workflows/tests.yml` is configured to run regression tests on Python 3.11 and 3.12 and build a wheel and source distribution. Its installation matrix exercises `install.py` on Linux x86_64 (`ubuntu-24.04`) and native Apple Silicon (`macos-15`), using each platform's lock. Both jobs are configured to reinstall the built wheel outside the checkout and run `doctor`, the synthetic installation demo, and the packaged public-sequence example. A separate job builds the Docker image and runs both cases with a writable output bind. The synthetic case requires positive Exonerate output and verified resume. The public case requires eight completed stages, six candidates, three strict candidates, and checked refinement alignments. The workflow saves distribution files and test evidence as GitHub Actions artifacts. It does not push images, upload to package channels, or require registry credentials. [GitHub runner architectures](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 
-`.github/workflows/apptainer.yml` automatically builds, inspects, and runs both demonstrations in the SIF on pushes or pull requests that change its definition, environment locks, application source, package metadata, license notices, or the workflow itself. Uploading the code batch to the new branch therefore starts this check without modifying `main`. It installs Apptainer 1.5.3 from the official release, verifies the package's SHA-256, and saves installation evidence plus the SIF hash. The SIF itself remains temporary. All CI jobs have a 30-minute timeout. Manual dispatch is also available once the workflow exists on the repository's default branch. [GitHub workflow triggers](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore), [GitHub manual workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+`.github/workflows/apptainer.yml` automatically builds, inspects, and runs both demonstrations in the SIF on pushes or pull requests that change its definition, environment locks, application source, package metadata, license notices, or the workflow itself. Check the event and commit in Actions to see which checks actually ran. It installs Apptainer 1.5.3 from the official release, verifies the package's SHA-256, and saves installation evidence plus the SIF hash. The SIF itself remains temporary. All CI jobs have a 30-minute timeout. Manual dispatch is also available once the workflow exists on the repository's default branch. [GitHub workflow triggers](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore), [GitHub manual workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
 
 Recipe and workflow configuration is not evidence that an image or published package works. The current [validation record](VALIDATION.md) distinguishes completed runtime checks from pending fresh-prefix, hosted CI, container and Conda-build checks. A passing fixture establishes execution and behavior on that fixture; it does not establish biological accuracy or production-scale suitability. Record successful CI URLs and image/package hashes before describing a distribution route as validated.
