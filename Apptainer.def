@@ -1,6 +1,6 @@
 # Linux amd64 recipe; run the build from the FuNLR repository root.
 Bootstrap: docker
-From: mambaorg/micromamba:2.9.0@sha256:5681ae3caa12844c41d31e1d70f636fbaba31b01bdfd1b5b521742d7e490614d
+From: mambaorg/micromamba@sha256:5681ae3caa12844c41d31e1d70f636fbaba31b01bdfd1b5b521742d7e490614d
 
 %labels
     org.opencontainers.image.source https://github.com/meyer-1556/FuNLR
