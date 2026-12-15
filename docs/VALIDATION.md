@@ -1,4 +1,38 @@
-# Validation of 0.5.0a2
+# Validation of 0.5.0a4
+
+## Maintenance checks · 14 December 2026
+
+The table distinguishes this build from the earlier native checks. Recheck hosted results against the exact commit you are reviewing.
+
+| Evidence | Scope |
+| --- | --- |
+| 0.5.0a4 source tests | 591 passed, 3 skipped, 4 subtests passed; one pandas FutureWarning. macOS arm64, Python 3.12.16, pytest 9.1.1. |
+| 0.5.0a4 packaging | Python wheel and source archive checked against source. This is not an installation of the external toolchain. |
+| 0.5.0a3 historical tests | 589 passed, 3 skipped and 4 subtests passed on Python 3.12.14. |
+| 0.5.0a3 historical demos | Both installed-wheel demos completed and resumed eight stages on macOS Apple Silicon with existing tools and the serial Exonerate workaround. |
+| Not established by these checks | Clean native installation from the locks, hosted CI success, Linux or container execution for this build. |
+| Scientific scope | No new full-genome validation or independent biological accuracy estimate. |
+
+The three skips are two opt-in tests with external executables and one separate reference-data comparison. Neither those tests nor the native demos were run for this local build. The warning concerns a future pandas type-conversion change. The four subtests are reported separately, not added to the 591.
+
+[Release checks](../tests/test_release_metadata.py) · [Reporting example](../tests/test_report.py#L100-L112) · [CI workflows](../.github/workflows/) · [Roadmap](ROADMAP.md)
+
+# Earlier validation of 0.5.0a3
+
+## Maintenance release checks on 3 October 2026
+
+- **589 tests passed, 3 skipped and 4 subtests passed** on Python 3.12.14, using source files with mode 0644 as expected after browser upload. One existing pandas warning remains. The three skips are two optional real-tool pytest demonstrations, run separately below, and one optional external reference-data test.
+- A wheel was installed into a fresh Python environment outside the checkout. `pip check`, fixture self-tests and distribution metadata checks passed. All 65 packaged application files match the release source byte for byte.
+- Both installed-wheel demos completed all eight stages and reused all eight on verified resume. The public fixture retained the previous alpha's six candidate IDs/tiers, three strict candidates, one priority and three comprehensive refinement queries, and 49-bp intron. The synthetic fixture retained positive Exonerate rescue.
+- The installed-package two-row cohort check passed isolation, no-write planning, TSV aliases/fallbacks, resume and checksum inspection. Both generated HTML reports displayed the same review rows as their source tables. The shipped `examples/cohort` sheet was also executed from outside the source directory; both rows completed, resumed without changing saved stage state, and passed checksum inspection after their paths were changed to the canonical data directory. Each sheet repeats one constructed fixture; neither is a biological cohort.
+- Standalone input QC, mini-library inventory and reference-panel commands passed. The synthetic panel retained positive recovery 0.5 and null precision/specificity for incomplete labels. Verified public-demo status matched all 252 recorded outputs; HTML export passed without a browser visual review.
+- Static comparison with the preceding Git tree found identical syntax for 144 retained functions across 27 scientific/configuration/parser modules. All 81 scientific defaults, the exact 30-key helper subset, and 20 effective configurations matched. Canonical sequence/profile bytes, golden expected outputs and execution safeguards were preserved. Canned test rows match the old per-run normalization exactly; their generator reproduces all 12 fixture files byte for byte.
+
+The [maintenance check record](validation/MAINTENANCE_RELEASE_CHECKS.json) records identities, tool versions and scope. Native checks used macOS on Apple Silicon with existing external tools, including the documented serial-build Exonerate workaround. They do not establish a clean Conda-lock installation, Linux container execution, hosted-CI success or independent biological accuracy. No new full-genome native analysis was performed. Production models remain separate assets.
+
+The earlier dated records below retain their original versions, fixture paths and scope.
+
+# Earlier validation of 0.5.0a2
 
 ## Alpha release checks on 24 September 2026
 

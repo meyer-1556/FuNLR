@@ -93,12 +93,6 @@ def compute_refine_ids(all_ids: Iterable[str], hit_ids: Iterable[str]) -> list[s
     return sorted(set(all_ids) - set(hit_ids))
 
 
-def write_refine_ids(ids: Iterable[str], out_path: Path) -> None:
-    with open(out_path, "w") as out:
-        for pid in ids:
-            out.write(pid + "\n")
-
-
 def hit_ids_from_summary(summary_path: Path) -> set[str]:
     """protein_id set from miniprot_summary.tsv; empty on any problem (legacy 1726-1736)."""
     hit: set[str] = set()
@@ -114,13 +108,6 @@ def hit_ids_from_summary(summary_path: Path) -> set[str]:
     except Exception:  # noqa: BLE001 - legacy swallows all errors here
         hit = set()
     return hit
-
-
-def write_manifest(paths: "OrderedDict[str, Path]", out_path: Path) -> None:
-    with open(out_path, "w") as out:
-        out.write("label\tpath\n")
-        for label, path in paths.items():
-            out.write(f"{label}\t{path}\n")
 
 
 # ---------------------------------------------------------------------------

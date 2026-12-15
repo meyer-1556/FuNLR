@@ -21,7 +21,7 @@ import tempfile
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "0.5.0a1"
+VERSION = "0.5.0a4"
 MAMBA_VERSION = "2.9.0"
 BOOTSTRAP = {
     "linux-64": {

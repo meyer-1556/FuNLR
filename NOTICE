@@ -9,9 +9,9 @@ External bioinformatics tools, dependency packages and profile databases retain
 their own licenses and citation requirements. The MIT code license does not
 relicense them. Production fungal HMM libraries are not bundled in this source.
 
-A public-sequence hybrid fixture is included in examples/demo and as package
-data. Its UniProt data retain CC-BY-4.0 attribution; its Pfam profile subset is
-CC0. NCBI sequence reuse follows the policy identified in the fixture notices.
+A public-sequence hybrid fixture is included as package data in
+src/funlr/data/public_sequences. Its UniProt data retain CC-BY-4.0 attribution;
+its Pfam profile subset is CC0. NCBI sequence reuse follows the policy identified in the fixture notices.
 See src/funlr/data/public_sequences/DATA_LICENSES.md and PROVENANCE.json for
 accessions, checksums, terms and modifications.
 

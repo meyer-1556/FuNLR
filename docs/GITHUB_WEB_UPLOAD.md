@@ -1,54 +1,83 @@
-# Publish the portable alpha through GitHub in a browser
+# Archived: 0.5.0a3 browser upload instructions
 
-These steps publish FuNLR **0.5.0a2** at [github.com/meyer-1556/FuNLR](https://github.com/meyer-1556/FuNLR), with the alpha README on the repository landing page and a versioned prerelease. They require repository-owner permissions for visibility changes, but no command-line Git.
+> Maintainers only. These instructions and companion files describe the 3 October 2026 snapshot. **Do not use them for 0.5.0a4.** For current user instructions, see [Installation](INSTALLATION.md).
 
-Use the companion web-upload archive for source files. Its numbered batches contain no more than 90 files each. A ZIP uploaded into the repository remains a ZIP: GitHub does not extract it into source files. Wheel and source-distribution files belong on the release page, not inside the source tree.
+Use this guide to update [FuNLR](https://github.com/meyer-1556/FuNLR) to **0.5.0a3**. The companion web-upload archive contains the complete source tree in numbered batches of at most 90 files. Its manifests and guide stay on your computer; upload only the contents of the batch folders. Uploading a ZIP into the repository does not extract source files.
 
-## 1. Review what will become public
+## 1. Extract and create a branch
 
-The prepared source snapshot is separate from the existing repository's history. Before making a private repository public, review its other branches, tags, older commits, issues, pull requests, release attachments, and Actions logs/artifacts for material that should remain private. Uploading a clean version or deleting a file in a new commit does not remove earlier copies from Git history. A public repository cannot contain a private branch.
+1. Extract `FuNLR-0.5.0a3-web-upload.zip` on your computer. Open the extracted folder containing `batch-01`, the other batches, `release-assets/`, `UPLOAD_MANIFEST.json` and `DELETE_MANIFEST.json`.
+2. In Finder, press **Command–Shift–period** to show hidden files. Keep them visible throughout the uploads.
+3. Sign in to GitHub and open [the repository](https://github.com/meyer-1556/FuNLR). Select the actual `main` branch.
+4. Open the branch selector, type `alpha/maintenance-0.5.0a3`, and select **Create branch … from main**. If this name already exists, create a fresh branch from current `main` with an unused name.
+5. Confirm the new branch is selected before making any changes. Keep all deletions and uploads on this branch until review is complete.
 
-Changing visibility exposes the repository's code and Actions history, not just the selected alpha branch. Follow [GitHub's visibility guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility). Keep internal assessment documents and working datasets outside the upload batches.
+## 2. Delete retired files on the new branch
 
-If the existing history must remain private, retain that repository as private and create a separate public repository containing only the reviewed source snapshot. That gives the project a different URL. Preserving the exact original URL would require a deliberate owner-managed repository rename/replacement plan; do not rename or delete the existing repository merely to follow this guide. Check links, integrations and repository contents before choosing that alternative.
+**This step is required.** Uploads replace matching paths but do not remove files absent from the new snapshot. Delete these 11 paths if they are present:
 
-## 2. Create a review branch
+```text
+docs/MODEL_SNAPSHOT.json
+examples/demo/DATA_LICENSES.md
+examples/demo/PROVENANCE.json
+examples/demo/annotation.gff3
+examples/demo/config.yaml
+examples/demo/db/nbd.hmm
+examples/demo/db/pfam_mini.hmm
+examples/demo/emapper.annotations
+examples/demo/genome.fa
+examples/demo/proteins.faa
+scripts/sync_public_demo.py
+```
 
-1. Sign in and open [FuNLR](https://github.com/meyer-1556/FuNLR).
-2. Select the repository's actual `main` branch. This establishes the real repository ancestry for the update.
-3. In the branch selector, create `alpha/portable-python` from `main`. If that name already exists, use a new name such as `alpha/portable-python-0.5.0a2`.
-4. Confirm the new branch is selected before uploading. Keep all upload commits on that branch until the complete source tree has been reviewed.
+1. For the shortest route, open `examples/demo`, choose the directory's **… → Delete directory** control, and commit on the new branch. This removes all nine duplicate assets and its old README. The uploads in Step 3 restore the replacement README.
+2. Open `docs/MODEL_SNAPSHOT.json`, choose **… → Delete file**, and commit on the same branch. Repeat for `scripts/sync_public_demo.py`. A path already absent needs no further action.
+3. Confirm `nlr_discovery.txt` remains absent. It is not included in this package.
 
-## 3. Upload every source batch
+The canonical demo, provenance and licensing remain in `src/funlr/data/public_sequences/`; the model snapshot remains in `src/funlr/data/model_snapshot.json`. Deletion affects the current branch tree and does not erase earlier commits. See [GitHub's deletion instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/deleting-files-in-a-repository).
 
-1. Extract the web-upload ZIP locally. Locate its numbered batch folders and upload manifest.
-2. In Finder, press **Command–Shift–period** to reveal hidden files. Include `.github/`, `.gitignore` and `.dockerignore` wherever they occur in the batches.
-3. At the repository root on the review branch, choose **Add file → Upload files**. Drag in the **contents** of the first batch folder.
-4. Check that preview paths begin with `src/`, `docs/`, or the intended root filename. They must not contain an enclosing release or batch-folder name.
-5. Commit to the review branch with a message such as `Add portable alpha source (batch 1)`. Return to the repository root and repeat for every batch. Shared folder names across batches are expected; the file paths differ.
-6. Compare the resulting file list against the supplied upload manifest. Uploads replace matching paths but **do not delete obsolete files**. Review old files absent from the snapshot, delete those being retired through their file/directory menus, and commit those deletions. Preserve unrelated files intentionally retained by the project. These deletions affect the current tree, not old commits.
+## 3. Upload every batch at the repository root
 
-The prepared batches stay below GitHub's limits of 100 files per upload and 25 MiB per file. Browser uploads do not apply `.gitattributes` transformations. See [GitHub's upload documentation](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository).
+1. Return to the **repository root** on the new branch. Choose **Add file → Upload files**.
+2. Drag the **contents** of `batch-01` into the upload area. Do not drag the batch folder itself or the enclosing release folder.
+3. Check the preview paths: they must start with the intended root filename or a directory such as `src/`, `docs/`, `tests/` or `.github/`. No path should start with `batch-01/` or `FuNLR-0.5.0a3-web-upload/`.
+4. Include `.github/`, `.gitignore` and `.dockerignore` when present. These six hidden files supply CI, issue templates and build exclusions. Showing hidden files in Finder is necessary to select the root dotfiles.
+5. Commit directly to the new branch with a message such as `Update portable alpha source, batch 1`.
+6. Return to the repository root and repeat for **every** remaining numbered batch. Repeated directory names across batches are expected; the individual paths differ. Do not upload `release-assets/` or the companion guides/manifests as root repository files.
+7. Check the resulting source paths against `UPLOAD_MANIFEST.json` and confirm every entry in `DELETE_MANIFEST.json` is absent.
 
-## 4. Review and merge the alpha to the landing page
+The batches stay below GitHub's limits of 100 files per browser upload and 25 MiB per file. Browser uploads do not apply `.gitattributes` transformations. See [GitHub's upload instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository).
 
-1. Open `README.md` and confirm version **0.5.0a2**. Check that `pyproject.toml`, `src/funlr/`, `examples/`, `tests/`, `docs/`, `install.py` and `.github/workflows/` are present at the repository root. Confirm no upload-batch folders or internal working documents appear there.
-2. Open **Actions** and inspect the checks for the final, complete upload commit. Intermediate batch commits may fail because their source tree is incomplete. A local test result does not establish that a hosted check passed. Resolve failures on the complete tree before merging; keep the stated validation limits accurate.
-3. Open **Pull requests → New pull request**. Choose base `main` and compare the review branch. Use a title such as `Release the portable FuNLR alpha` and review all changed files and deletions.
-4. Once the source review and applicable checks are complete, merge the pull request using the available merge control. If branch rules require another review, follow those rules.
-5. Return to the repository's default branch and confirm the alpha README is displayed. Keep `main` as the default branch for this route. Check the merged commit's Actions results as well; a branch-only upload would leave the old default-branch README at the main URL.
+## 4. Check the complete branch
 
-## 5. Make the existing repository publicly readable
+1. Open `README.md`: it should identify **0.5.0a3** and the N-terminal **effector domain**.
+2. Confirm `src/`, `tests/`, `docs/`, `examples/`, `pyproject.toml`, `install.py`, `.gitignore`, `.dockerignore`, and these four `.github` files are present:
 
-If the repository is private, complete the whole-repository review in Step 1 first. Then open **Settings → General → Danger Zone → Change repository visibility**, choose **Public**, and read and complete GitHub's owner confirmations. If it is already public, no visibility change is needed. This publishes the existing repository at the same URL; it does not sanitize its history. [GitHub documents the visibility controls and their effects](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility).
+   ```text
+   .github/ISSUE_TEMPLATE/bug_report.md
+   .github/ISSUE_TEMPLATE/feature_request.md
+   .github/workflows/tests.yml
+   .github/workflows/apptainer.yml
+   ```
 
-Open [the repository URL](https://github.com/meyer-1556/FuNLR) in a signed-out or private browser window. Confirm that the source tree, alpha README, license and installation instructions are readable without authentication.
+3. Confirm `examples/demo/` contains only the replacement README and no `db/` directory. The new script is `scripts/update_public_demo_manifest.py`.
+4. Open **Actions** and review the checks for the final, complete commit. Intermediate deletion/upload commits may fail because their trees are incomplete. Local validation does not establish hosted-CI success; resolve final-commit failures before merging. The Apptainer workflow is available for manual dispatch.
 
-## 6. Create the versioned alpha prerelease
+## 5. Review and merge
 
-1. Open **Releases → Draft a new release**. In **Choose a tag**, create `v0.5.0a2`; select **Target: main** after verifying it contains the completed, reviewed alpha. If a tag of that name already exists, inspect its commit before using it. Do not attach this release to an older or partial-upload commit.
-2. Set the title to **FuNLR 0.5.0a2 — portable alpha**. Paste the contents of [RELEASE_NOTES.md](RELEASE_NOTES.md) into the description. Preview links and retain the distinction between software demonstrations and independent biological validation.
-3. Attach the supplied repository ZIP, wheel, source-distribution tarball and matching checksum file. Do not attach internal audits, working datasets or the browser-upload batches. GitHub also generates source ZIP/tar archives from the selected tag.
-4. Select **This is a pre-release**. Save a draft while checking the tag target, notes and attachments. When everything is ready, choose **Publish release**. If immutable releases are enabled, attach all intended assets before publishing.
+1. Open **Pull requests → New pull request**. Choose base `main` and compare your new branch.
+2. Use a title such as `Simplify the portable alpha and release 0.5.0a3`. Review the complete diff, including retired files and restored hidden files.
+3. After the source review and applicable checks pass, merge using the available merge control. Follow any branch review rules.
+4. Return to `main`, confirm the updated README and complete tree, and check the merged commit's Actions results.
 
-These controls are described in [GitHub's release documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository). Finish by opening the repository and release page while signed out, downloading one attached archive, and confirming that its filename/version match **0.5.0a2**. The public alpha is then discoverable at the repository URL and downloadable as a named prerelease.
+The repository is already public; no visibility change is needed. Confirm it remains readable in a signed-out or private browser window.
+
+## 6. Create the named alpha prerelease
+
+1. Open **Releases → Draft a new release**. Create tag `v0.5.0a3` with **Target: main**, after confirming it contains the completed update. If the tag exists, inspect its commit rather than reusing a tag aimed at a partial or older tree.
+2. Set the title to **FuNLR 0.5.0a3 — portable alpha**. Paste the companion `RELEASE_NOTES.md` into the description and preview its links.
+3. From the extracted package's `release-assets/` folder, attach `FuNLR-0.5.0a3-repository.zip`, `funlr-0.5.0a3-py3-none-any.whl`, `funlr-0.5.0a3.tar.gz`, and `RELEASE_SHA256SUMS.txt`. Keep the web-upload ZIP, upload/deletion manifests and delivery bookkeeping off the release page. GitHub also generates source archives from the tag.
+4. Select **This is a pre-release**. Save a draft while checking the tag target, notes and assets, then choose **Publish release**. If immutable releases are enabled, attach all intended assets before publishing.
+5. Visit the release while signed out and download an attachment to confirm access and the **0.5.0a3** filename/version.
+
+See [GitHub's release instructions](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository). The validation record describes software and installation checks and their limits; retain those distinctions in release notes.

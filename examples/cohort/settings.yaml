@@ -1,9 +1,9 @@
-# Workflow fixture only: two sample rows reuse examples/demo.
+# Workflow fixture only: two sample rows reuse the packaged public-sequence fixture.
 # Paths resolve relative to this YAML file, not the current directory.
 # These miniature HMMs are not production databases.
 databases:
-  pfam: ../demo/db/pfam_mini.hmm
-  nbd_hmms: ../demo/db/nbd.hmm
+  pfam: ../../src/funlr/data/public_sequences/db/pfam_mini.hmm
+  nbd_hmms: ../../src/funlr/data/public_sequences/db/nbd.hmm
   custom_hmms: null
 execution:
   cpu_threads: 2

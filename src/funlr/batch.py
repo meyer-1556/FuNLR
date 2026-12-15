@@ -15,7 +15,7 @@ import yaml
 
 from . import __version__
 from .config import FunlrConfig
-from .runner import now, run as run_sample
+from .runner import now, run as run_sample, sha256
 from .validation import INPUT_FLAGS, validate_inputs
 
 PATH_COLUMNS = {
@@ -248,11 +248,7 @@ def _prepare(args):
                 if not isinstance(expected, dict) or expected.get("path") != str(input_path):
                     raise ValueError(f"Cannot resume: child input path changed for {sample['sample_id']}: {key}")
                 if input_path not in hashed_inputs:
-                    digest = hashlib.sha256()
-                    with input_path.open("rb") as handle:
-                        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-                            digest.update(chunk)
-                    hashed_inputs[input_path] = digest.hexdigest()
+                    hashed_inputs[input_path] = sha256(input_path)
                 if expected.get("sha256") != hashed_inputs[input_path]:
                     raise ValueError(f"Cannot resume: input contents changed for {sample['sample_id']}: {key}")
         saved_sheet = root / "samples.tsv"

@@ -50,43 +50,11 @@ EXPECTED_STRICT = {
 }
 
 
-def _prepare_fixture(destination):
-    """Upgrade old canned parser placeholders in an isolated fixture copy."""
-    shutil.copytree(FIXTURE, destination)
-    # Updated architecture consumes HMM length/bitscore; populate valid numeric
-    # domtbl columns instead of the old parser's unused '-' placeholders.
-    lengths = {}
-    current = None
-    for line in (destination / "proteins.faa").read_text().splitlines():
-        if line.startswith(">"):
-            current = line[1:].split()[0]
-            lengths[current] = 0
-        else:
-            lengths[current] += len(line)
-    for path in (destination / "canned").glob("*.domtblout"):
-        rows = []
-        for line in path.read_text().splitlines():
-            if line.startswith("#") or not line.strip():
-                rows.append(line)
-                continue
-            fields = line.split()
-            fields[2] = "400"
-            fields[5] = str(lengths[fields[3]])
-            fields[6], fields[7], fields[8] = fields[12], "100", "0"
-            fields[9], fields[10], fields[11] = "1", "1", fields[12]
-            fields[13], fields[14], fields[15] = "100", "0", "1"
-            fields[16] = str(int(fields[18]) - int(fields[17]) + 1)
-            fields[19], fields[20], fields[21] = fields[17], fields[18], "0.95"
-            rows.append(" ".join(fields))
-        path.write_text("\n".join(rows)+("\n" if rows else ""))
-    return destination
-
-
 @pytest.fixture(scope="module")
 def run_dir(tmp_path_factory):
     """Run the full pipeline once per module; share results across tests."""
     run = tmp_path_factory.mktemp("funlr_smoke")
-    fixture = _prepare_fixture(run / "fixture")
+    fixture = shutil.copytree(FIXTURE, run / "fixture")
 
     # Stage shims into a writable dir (the repo mount may drop exec bits).
     shim_dir = run / "shims"

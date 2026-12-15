@@ -4,7 +4,7 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  # Retain the Apple Silicon samtools 1.24 pin from the validated native toolchain.
+  # The Apple Silicon lock pins samtools 1.24; the October native tests used 1.21.
   # Exact platform builds are recorded in environments/*.lock.
   - python=3.12.14
   - matplotlib-base=3.10.8

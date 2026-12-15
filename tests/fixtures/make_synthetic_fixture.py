@@ -11,8 +11,8 @@ Layout produced under the target dir:
 
 Expected tiers (asserted by tests/integration/test_smoke.py):
   FUN_000001-T1 1A   FUN_000002-T1 2A   FUN_000003-T1 4B   FUN_000004-T1 4A
-  FUN_000005-T1 1B   FUN_000006-T1 3    FUN_000007-T1 4A   FUN_000008-T1 4C
-  FUN_000009-T1 2B   FUN_000010-T1 4C   FUN_000011-T1 1B   FUN_000012-T1 3
+  FUN_000005-T1 1B   FUN_000006-T1 3B   FUN_000007-T1 4A   FUN_000008-T1 4A
+  FUN_000009-T1 2B   FUN_000010-T1 4C   FUN_000011-T1 4E   FUN_000012-T1 1A
 """
 import random
 import sys
@@ -59,15 +59,15 @@ PROTS = [
     ("FUN_000006-T1", 600, "scaffold_3", 20000, 23000, "+", "Nacht domain-containing protein", "-", "-"),
     # short WD40-only -> 4A (+SHORT_PROTEIN)
     ("FUN_000007-T1", 300, "scaffold_2", 10000, 12000, "+", "WD40 repeat-like protein", "-", "-"),
-    # TPR-only via eggnog; TPR_1/TPR_2 do NOT group (legacy \bTPR\b quirk) -> 4C
+    # TPR-only via eggnog; updated TPR_1/TPR_2 grouping -> 4A
     ("FUN_000008-T1", 750, "scaffold_2", 15000, 18000, "-", "TPR-like protein", "-", "-"),
     # strict NBD-only, isolated interior scaffold -> 2B
     ("FUN_000009-T1", 500, "scaffold_4", 20000, 22500, "+", "hypothetical protein", "-", "-"),
     # unrelated; enters union only via the legacy HET-keyword quirk ("synthetase") -> 4C
     ("FUN_000010-T1", 450, "scaffold_1", 10000, 14000, "+", "glutamine synthetase", "GLN1", "GO:0006542"),
-    # reversed order (Ank before NACHT) + contig end -> 1B with DOMAIN_ORDER_WEIRD
+    # reversed order (Ank before NACHT) + contig end -> 4E orientation exclusion
     ("FUN_000011-T1", 950, "scaffold_1", 55000, 58500, "-", "NACHT and ankyrin repeat protein", "-", "-"),
-    # NBD + WD40 + Septin: FP domain that is NOT a non-NLR domain, interior -> 3
+    # NBD + WD40 + Septin: FP domain away from the NBD flags/penalizes -> 1A
     ("FUN_000012-T1", 880, "scaffold_1", 46000, 49000, "+", "NACHT and WD40 domain-containing protein", "-", "-"),
 ]
 
@@ -89,18 +89,16 @@ for name in ("nbd", "pfam", "custom"):
     (OUT / "db" / f"{name}.hmm").write_text(f"HMMER3/f [3.3.2]\nNAME  {name}_dummy\n//\n")
 
 # ---- canned domtblout ----------------------------------------------------
-# domtblout whitespace columns (only indices used by the parser matter):
-#  0 target name, 1 accession, 3 query name, 12 domain i-Evalue,
-# 17 ali start, 18 ali end  -> we pad with placeholders.
+# Full numeric domtblout columns used by the architecture and evidence parsers.
+# The values preserve the existing synthetic fixture's normalized contract.
+PROTEIN_LENGTHS = {row[0]: row[1] for row in PROTS}
+
+
 def dom_row(target, query, i_eval, ali_s, ali_e):
-    cols = ["-"] * 22
-    cols[0] = target
-    cols[1] = f"PF00000.{random.randint(1, 9)}"
-    cols[3] = query
-    cols[12] = str(i_eval)
-    cols[17] = str(ali_s)
-    cols[18] = str(ali_e)
-    return " ".join(cols) + " description\n"
+    return " ".join((target, f"PF00000.{random.randint(1, 9)}", "400", query, "-",
+                     str(PROTEIN_LENGTHS[query]), str(i_eval), "100", "0", "1", "1",
+                     str(i_eval), str(i_eval), "100", "0", "1", str(ali_e - ali_s + 1),
+                     str(ali_s), str(ali_e), str(ali_s), str(ali_e), "0.95", "description")) + "\n"
 
 nbd_rows = [
     dom_row("NACHT", "FUN_000001-T1", "1e-40", 200, 380),
@@ -139,7 +137,7 @@ pfam_rows = [
     dom_row("NACHT", "FUN_000006-T1", "1e-25", 300, 480),
     # FUN_000007: WD40 only
     dom_row("WD40", "FUN_000007-T1", "1e-07", 50, 100),
-    # FUN_000008: TPR only (ungrouped by legacy \bTPR\b regex)
+    # FUN_000008: TPR-only repeat architecture
     dom_row("TPR_1", "FUN_000008-T1", "1e-09", 100, 140),
     dom_row("TPR_2", "FUN_000008-T1", "1e-08", 400, 440),
     # FUN_000009: strict NBD only

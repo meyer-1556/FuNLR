@@ -4,7 +4,7 @@ FROM mambaorg/micromamba:2.9.0@sha256:5681ae3caa12844c41d31e1d70f636fbaba31b01bd
 
 LABEL org.opencontainers.image.source="https://github.com/meyer-1556/FuNLR" \
       org.opencontainers.image.title="FuNLR" \
-      org.opencontainers.image.version="0.5.0a1" \
+      org.opencontainers.image.version="0.5.0a4" \
       org.opencontainers.image.licenses="MIT AND BSD-3-Clause AND CC-BY-4.0 AND CC0-1.0"
 
 # Exact package URLs and hashes avoid a new dependency solve at build time.

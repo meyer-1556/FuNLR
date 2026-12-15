@@ -8,7 +8,6 @@ from urllib.parse import unquote
 
 import pandas as pd
 
-TRANSCRIPT_COLUMNS = ["protein_id", "transcript_id", "gene_id", "scaffold", "start", "end", "strand"]
 MINIPROT_FEATURE_COLUMNS = [
     "protein_id", "scaffold", "start", "end", "strand", "feature", "source", "score", "phase", "attrs_raw"
 ]
@@ -25,38 +24,6 @@ def parse_gff3_attributes(attr_str: str) -> dict[str, str]:
             k, v = item.split("=", 1)
             d[k] = v
     return d
-
-
-def read_transcript_coords(gff_path: str | Path) -> pd.DataFrame:
-    """Parse mRNA/transcript features -> coordinates table (legacy stage 0.3)."""
-    rows = []
-    with open(gff_path) as f:
-        for line in f:
-            if not line.strip() or line.startswith("#"):
-                continue
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) < 9:
-                continue
-            seqid, _source, ftype, start, end, _score, strand, _phase, attrs = parts
-            if ftype not in ("mRNA", "transcript"):
-                continue
-            a = parse_gff3_attributes(attrs)
-            tid = a.get("ID", "")
-            gid = a.get("Parent", "")
-            if not tid:
-                continue
-            rows.append(
-                {
-                    "protein_id": tid,
-                    "transcript_id": tid,
-                    "gene_id": gid,
-                    "scaffold": seqid,
-                    "start": int(start),
-                    "end": int(end),
-                    "strand": strand,
-                }
-            )
-    return pd.DataFrame(rows, columns=TRANSCRIPT_COLUMNS).drop_duplicates()
 
 
 _ATTR_RE = re.compile(r"([A-Za-z0-9_]+)=([^;]+)")
@@ -159,14 +126,3 @@ def read_exonerate_features(gff_path: str | Path) -> pd.DataFrame:
                 }
             )
     return pd.DataFrame(rows, columns=EXONERATE_FEATURE_COLUMNS)
-
-
-def exonerate_locus_summary(features: pd.DataFrame) -> pd.DataFrame:
-    """One locus per protein (legacy stage 6.3)."""
-    return features.groupby("protein_id", dropna=False).agg(
-        scaffold=("scaffold", "first"),
-        start=("start", "min"),
-        end=("end", "max"),
-        strand=("strand", "first"),
-        n_features=("feature", "size"),
-    ).reset_index()

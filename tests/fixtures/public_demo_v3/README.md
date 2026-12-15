@@ -10,4 +10,5 @@ GFF translation export failed because the handwritten input has no CDS features.
 The corrected demo disables that export and is separately checked end to end.
 These files alone do not establish successful installation or biological
 validation. Input-source attribution and reuse terms are in
-`examples/demo/DATA_LICENSES.md` and `PROVENANCE.json`.
+[DATA_LICENSES.md](../../../src/funlr/data/public_sequences/DATA_LICENSES.md)
+and [PROVENANCE.json](../../../src/funlr/data/public_sequences/PROVENANCE.json).

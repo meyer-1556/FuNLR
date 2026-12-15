@@ -1,6 +1,6 @@
 # Troubleshooting FuNLR
 
-This guide describes the commands and recovery rules in FuNLR 0.5.0a1.
+This guide describes the commands and recovery rules in FuNLR 0.5.0a4.
 Start with the failing check or stage, preserve its logs, and use a new output
 directory when changing the analysis or software. For installation and platform
 limits, see [INSTALLATION.md](INSTALLATION.md).

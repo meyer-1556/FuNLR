@@ -5,8 +5,10 @@ Download the FuNLR source ZIP, extract it, and run these commands in the directo
 ```bash
 python3 install.py --prefix "$PWD/funlr-env" --demo
 export PATH="$PWD/funlr-env/bin:$PATH"
-funlr doctor --demo
+funlr doctor --self-test
 ```
+
+`funlr doctor --self-test` is the recommended post-install check. It checks the demo tool as well as the bundled file checksums. `funlr doctor --demo` is narrower: it checks demo dependencies but not those checksums. Neither runs an analysis. The installer’s `--demo` option above is different: it runs an example.
 
 The bootstrap needs Python 3.9 or newer, internet access, and write access to the destination and its parent. Micromamba also uses its standard `~/.conda/environments.txt` registry, so the home-directory registry must be writable. The installed application has its own Python 3.12.14. Root/admin privileges, git, an existing Conda installation, and changes to shell startup files are not required. Prefixes must be new and outside `src/`; an existing prefix is never overwritten. Spaces in normal paths are supported. Control characters are rejected.
 
@@ -14,9 +16,9 @@ The installer selects a platform-specific `@EXPLICIT` lock, downloads micromamba
 
 ```bash
 # Inspect the exact plan without downloads, execution, or writes.
-python3 install.py --prefix /shared/software/funlr-0.5.0a1 --dry-run
+python3 install.py --prefix /shared/software/funlr-0.5.0a4 --dry-run
 # Use an already installed, exact micromamba 2.9.0 binary.
-python3 install.py --prefix /shared/software/funlr-0.5.0a1 --micromamba /path/to/micromamba
+python3 install.py --prefix /shared/software/funlr-0.5.0a4 --micromamba /path/to/micromamba
 ```
 
 A failed install retains partial files for diagnosis and reports a nonzero exit. Choose a new prefix for a retry, or inspect and remove only the failed prefix yourself. If a cached bootstrap checksum fails, remove the named corrupt archive and retry. Do not disable certificate or checksum verification. Normal network proxies/CA settings may be needed on your site.
@@ -62,7 +64,7 @@ For an existing compatible dependency environment:
 
 ```bash
 python -m pip install .
-funlr doctor --demo
+funlr doctor --self-test
 funlr demo --outdir /path/to/new-demo
 ```
 

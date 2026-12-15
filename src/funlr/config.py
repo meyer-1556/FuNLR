@@ -210,9 +210,6 @@ class FunlrConfig:
     def __getitem__(self, section):
         return self.data[section]
 
-    def section(self, section):
-        return self.data[section]
-
     def to_dict(self):
         return copy.deepcopy(self.data)
 

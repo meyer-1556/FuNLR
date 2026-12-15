@@ -31,12 +31,6 @@ class RunPaths:
         return p
 
     @property
-    def state_dir(self) -> Path:
-        p = self.output_dir / "state"
-        p.mkdir(parents=True, exist_ok=True)
-        return p
-
-    @property
     def final_dir(self) -> Path:
         p = self.output_dir / "final_results"
         p.mkdir(parents=True, exist_ok=True)

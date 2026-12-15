@@ -1,6 +1,6 @@
 # Two-row batch workflow fixture
 
-Both rows reference the **same** [public-sequence hybrid fixture](../demo/README.md)
+Both rows reference the **same** [public-sequence hybrid fixture](../../src/funlr/data/public_sequences/README.md)
 under different sample IDs. This tests sheet parsing, shared configuration,
 isolated runs and batch resume. It is not two biological samples, a natural
 genome or a comparative benchmark. No extra production databases are needed.
@@ -42,5 +42,5 @@ For your own cohort, replace the sample rows with distinct matching genome,
 protein and GFF3 files, provide the production HMM libraries, and choose the
 appropriate assembly presets. Read [the batch guide](../../docs/BATCH.md) for the
 full column and failure-policy contract. Sequence/HMM provenance and reuse terms
-remain in [PROVENANCE.json](../demo/PROVENANCE.json) and
-[DATA_LICENSES.md](../demo/DATA_LICENSES.md).
+remain in [PROVENANCE.json](../../src/funlr/data/public_sequences/PROVENANCE.json) and
+[DATA_LICENSES.md](../../src/funlr/data/public_sequences/DATA_LICENSES.md).

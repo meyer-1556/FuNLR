@@ -17,9 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = Path(public_demo.__file__).parent / 'data/public_sequences'
 
 
-def test_packaged_assets_equal_canonical_example():
-    result = subprocess.run([sys.executable, str(ROOT / 'scripts/sync_public_demo.py'), '--check'], capture_output=True, text=True)
-    assert result.returncode == 0, result.stdout + result.stderr
+def test_canonical_packaged_assets_match_manifest():
     assets, manifest = public_demo.verified_assets()
     assert public_demo.INPUTS <= set(assets)
     assert all(hashlib.sha256(data).hexdigest() == manifest['sha256'][name] for name, data in assets.items())
@@ -82,7 +80,7 @@ def test_public_fixture_claims_have_sequence_and_hmm_evidence():
 def test_public_example_config_resolves_outside_checkout(tmp_path, monkeypatch):
     from funlr.config import FunlrConfig
     monkeypatch.chdir(tmp_path)
-    cfg = FunlrConfig.from_yaml(str(ROOT / 'examples/demo/config.yaml'))
+    cfg = FunlrConfig.from_yaml(str(RESOURCES / 'config.yaml'))
     for value in cfg['inputs'].values():
         if value is not None: assert Path(value).is_file()
     for value in cfg['databases'].values():

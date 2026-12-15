@@ -1,11 +1,11 @@
 # canned
-NACHT PF00000.1 - FUN_000001-T1 - - - - - - - - 1e-40 - - - - 200 380 - - - description
-NACHT PF00000.9 - FUN_000002-T1 - - - - - - - - 1e-30 - - - - 50 230 - - - description
-NACHT PF00000.6 - FUN_000003-T1 - - - - - - - - 5e-05 - - - - 300 460 - - - description
-NACHT PF00000.8 - FUN_000005-T1 - - - - - - - - 1e-38 - - - - 210 390 - - - description
-NACHT PF00000.8 - FUN_000006-T1 - - - - - - - - 1e-25 - - - - 100 280 - - - description
-NACHT PF00000.8 - FUN_000009-T1 - - - - - - - - 1e-20 - - - - 120 300 - - - description
-NACHT PF00000.2 - FUN_000011-T1 - - - - - - - - 1e-35 - - - - 600 780 - - - description
-NACHT PF00000.9 - FUN_000012-T1 - - - - - - - - 1e-33 - - - - 200 380 - - - description
-NACHT PF00000.5 - FUN_000010-T1 - - - - - - - - 0.5 - - - - 10 160 - - - description
-NACHT PF00000.1 - FUN_000001-T1 - - - - - - - - 1e-50 - - - - 200 250 - - - description
+NACHT PF00000.1 400 FUN_000001-T1 - 900 1e-40 100 0 1 1 1e-40 1e-40 100 0 1 181 200 380 200 380 0.95 description
+NACHT PF00000.9 400 FUN_000002-T1 - 400 1e-30 100 0 1 1 1e-30 1e-30 100 0 1 181 50 230 50 230 0.95 description
+NACHT PF00000.6 400 FUN_000003-T1 - 700 5e-05 100 0 1 1 5e-05 5e-05 100 0 1 161 300 460 300 460 0.95 description
+NACHT PF00000.8 400 FUN_000005-T1 - 850 1e-38 100 0 1 1 1e-38 1e-38 100 0 1 181 210 390 210 390 0.95 description
+NACHT PF00000.8 400 FUN_000006-T1 - 600 1e-25 100 0 1 1 1e-25 1e-25 100 0 1 181 100 280 100 280 0.95 description
+NACHT PF00000.8 400 FUN_000009-T1 - 500 1e-20 100 0 1 1 1e-20 1e-20 100 0 1 181 120 300 120 300 0.95 description
+NACHT PF00000.2 400 FUN_000011-T1 - 950 1e-35 100 0 1 1 1e-35 1e-35 100 0 1 181 600 780 600 780 0.95 description
+NACHT PF00000.9 400 FUN_000012-T1 - 880 1e-33 100 0 1 1 1e-33 1e-33 100 0 1 181 200 380 200 380 0.95 description
+NACHT PF00000.5 400 FUN_000010-T1 - 450 0.5 100 0 1 1 0.5 0.5 100 0 1 151 10 160 10 160 0.95 description
+NACHT PF00000.1 400 FUN_000001-T1 - 900 1e-50 100 0 1 1 1e-50 1e-50 100 0 1 51 200 250 200 250 0.95 description

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.0a4 — release checks and documentation (prepared 14 December 2026)
+
+- Add tests that check release identifiers and current documentation against the Python package metadata.
+- Update the macOS CI runner to macos-15, fix the issue template and Conda example, and exclude generated example outputs from Git.
+- Provide a short verification example and distinguish fresh checks from historical native demonstrations.
+- Preserve the 0.5.0a3 scientific implementation, defaults and dependency builds. The version identifier changes; use a new run directory across versions.
+
+## 0.5.0a3 — maintenance and source simplification (prepared 3 October 2026)
+
+- Use one canonical public-sequence fixture for installed demos, source examples, cohorts and tests; retain model, input, provenance and license bytes.
+- Remove unused stage/parser APIs and duplicate model-snapshot metadata. Reuse the authoritative scientific defaults and standard-library file hashing.
+- Store valid canned HMMER rows directly and remove per-run fixture repairs.
+- Use *effector domain* consistently for the N-terminal architecture role.
+- Restore CI workflows and hidden packaging files; align package, installer, container and recipe versions.
+- Provide complete browser-upload batches and explicit obsolete-file deletion instructions. Scientific decision rules and execution safeguards are retained.
+
 ## 0.5.0a2 — public alpha preparation
 
 - Identify the portable, rule-based pipeline explicitly as an alpha in the README, package metadata and release notes. Distinguish implemented features, installation demonstrations and biological validation.
