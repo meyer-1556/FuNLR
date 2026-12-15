@@ -9,7 +9,7 @@ From: mambaorg/micromamba@sha256:5681ae3caa12844c41d31e1d70f636fbaba31b01bdfd1b5
     org.opencontainers.image.licenses MIT AND BSD-3-Clause AND CC-BY-4.0 AND CC0-1.0
 
 %files
-    environments/conda-linux-64.lock /tmp/funlr.lock
+    environments/conda-linux-64.lock /opt/funlr/conda-linux-64.lock
     pyproject.toml /opt/funlr/pyproject.toml
     README.md /opt/funlr/README.md
     LICENSE /opt/funlr/LICENSE
@@ -18,7 +18,13 @@ From: mambaorg/micromamba@sha256:5681ae3caa12844c41d31e1d70f636fbaba31b01bdfd1b5
 
 %post
     set -eu
-    /bin/micromamba install --yes --name base --file /tmp/funlr.lock
+    # Apptainer can mount over the image's /tmp during %post.
+    lock=/opt/funlr/conda-linux-64.lock
+    if [ ! -r "$lock" ] || [ ! -s "$lock" ]; then
+        echo "FuNLR build: missing, unreadable or empty lockfile: $lock" >&2
+        exit 1
+    fi
+    /bin/micromamba install --yes --name base --file "$lock"
     /bin/micromamba run --name base python -m pip install --no-deps --no-build-isolation /opt/funlr
     /bin/micromamba clean --all --yes
     chmod -R a+rX /opt/conda /opt/funlr
